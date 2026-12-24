@@ -2,6 +2,7 @@
 
 ## Not released yet
 
+- Weatherclerk has a home: https://weatherclerk.org. The README shows more of what it does.
 - `check.php` counts only the warnings that are really shown, without the green and expired ones.
 - The addresses on the page "Links" can be different for each language.
 - A site without a picture under "The station on other sites" gets its first letter on a proper tile.

@@ -1,32 +1,61 @@
 # Weatherclerk
 
-A free website for your weather station. It shows the files that [Weather-Display](https://www.weather-display.com/) already uploads as a fast, modern site that works on phones, on computers and in old browsers. You copy a folder to ordinary web hosting and fill in one settings file. No database, no accounts, nothing to build.
+A free website for your weather station. It turns the files that [Weather-Display](https://www.weather-display.com/) already uploads into a fast, modern site for phones, computers and old browsers. You copy a folder to ordinary web hosting and fill in one settings file. No database, no accounts, nothing to build.
+
+**[weatherclerk.org](https://weatherclerk.org/)** · [Setting it up](#setting-it-up) · [Trying it without a station](#trying-it-without-a-station) · [All settings](settings.example.php)
+
+![The home page of a made-up station: 42.4 °F under a sunny sky, with cards for wind, rain, humidity, sun, moon and UV](docs/home.webp)
 
 The "Clerk of the Weather" is an old English joke: the official who is said to decide whether it rains or shines.
 
-![The home page of a made-up station](docs/home.png)
+## What it does
 
-| On a phone, in °F and inches | Sun and moon, dark style |
+### The header is the sky over your station
+
+The sun and moon stand where they really are, dawn and dusk have their colours, and clouds, rain, snow, fog and thunder follow your station's readings. Drawn hills lie below, or your own photo.
+
+![Six skies: a clear morning, a few clouds, sunset, rain, snow and a full moon](docs/skies.webp)
+
+### Current weather, trends and history
+
+Readings are renewed every few seconds without loading the page again. Behind them are graphs of the last 24 hours, the last two hours step by step, and the records of the day, month and year. The monthly reports of Weather-Display become pages people can read, day by day.
+
+| Graphs | Trends and records | Monthly reports |
+|---|---|---|
+| ![Graphs of temperature, wind, humidity and pressure](docs/graphs.webp) | ![Table of the last two hours](docs/trends.webp) | ![Report for December 2026](docs/history.webp) |
+
+### Sun, moon and what is going on around you
+
+| Sun and moon | Official warnings | Earthquakes |
+|---|---|---|
+| ![Height of the sun and moon over the day, in the dark style](docs/astronomy.webp) | ![A red and a yellow warning under the header](docs/warnings.webp) | ![Map of earthquakes around the station](docs/earthquakes.webp) |
+| Rise and set, twilight, golden hour, phases, supermoons, seasons and eclipses, worked out for your coordinates anywhere in the world | From the weather services of Europe and the USA, only for your own area | The latest ones on a map centred on your station, with distance and strength |
+
+There is also a forecast for the coming days, a UV forecast, a live lightning map, and a glossary that explains the words.
+
+### Your units, your languages, your look
+
+![Three stations on phones: in °F and English, in Greek with the dark style, in Romanian with snow](docs/phones.webp)
+
+| | |
 |---|---|
-| ![Home page on a phone](docs/phone.png) | ![Sun and moon page](docs/dark.png) |
+| **Units** | °C or °F · m/s, km/h, mph, knots or Beaufort · hPa, mbar, inHg or mmHg · mm or inches · km or miles · 24 or 12 hours · day or month first. Visitors can choose their own |
+| **Languages** | English, Bulgarian, Greek and Romanian. Choose which ones are offered, or switch translations off. [Adding a language](lang/README.md) means translating one file |
+| **Look** | 16 colour styles, light and dark, and your own photo in the header |
+| **Pages** | Your own pages and links in the menu. Every page and card can be switched off, and what your station does not measure stays away by itself |
 
-## What it shows
+### It tells you what is wrong
 
-- Live temperature, wind, rain, humidity, pressure, sun and UV, renewed every few seconds without loading the page again
-- A header with the real sky: clouds, sun, moon, stars, rain and snow as they are now at your station
-- Graphs of the last 24 hours, trends of the last two hours, records of the day, month and year
-- The monthly reports of Weather-Display as readable pages, day by day
-- Sun and moon: rise and set, twilight, golden hour, moon phases, supermoons, seasons and eclipses, worked out for your coordinates anywhere in the world
-- Forecast, official warnings, UV forecast, earthquakes around you on a map, live lightning map
-- A glossary that explains the words
+`check.php` looks at the server, your settings, the files from Weather-Display and the services, and says how to fix what is missing.
 
-Everything can be switched off, and what your station does not have stays away by itself.
+![The check page: everything that is needed works](docs/check.webp)
 
-**Units:** °C or °F; m/s, km/h, mph, knots or Beaufort; hPa, mbar, inHg or mmHg; mm or inches; km or miles; 24 or 12 hours; day or month first. Visitors can choose their own units.
+### Light, private and easy to find
 
-**Languages:** English, Bulgarian, Greek and Romanian. You choose which ones are offered, or switch translations off. [Adding a language](lang/README.md) means translating one file.
-
-**Look:** 16 colour styles, your own photo in the header, your own pages and links in the menu.
+- No cookies, no counting of visitors, no advertising ([more](#privacy))
+- The first view comes ready from the server, so slow phones, search engines and link previews get real content
+- Every page has its own address in every language, and there is a sitemap
+- Text and colours keep enough contrast in all 16 styles, and everything works with the keyboard
 
 ## What you need
 
