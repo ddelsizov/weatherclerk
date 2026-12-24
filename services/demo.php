@@ -2,7 +2,7 @@
 // A made-up forecast for the made-up stations in dev/demo.php. Not for a real website.
 return function ($C, $lang, $units) {
   $name = getenv('WEATHERCLERK_DEMO'); if (!$name) out(array('error' => 'only for the demo'), 404);
-  require_once __DIR__ . '/../dev/demo.php'; $S = demo_station($name); $items = array(); $u = $C['now_units'];
+  require_once __DIR__ . '/../dev/demo.php'; $S = demo_station($name); $items = array(); $sets = unit_sets(); $u = $sets[isset($sets[$units]) ? $units : 'metric'];
   $d = new DateTime('now', $S['tz']); $early = (int)$d->format('G') < 15; $names = array('Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday');
   for ($i = 0; $i < 6; $i++, $d->modify('+1 day')) {
     $v = demo_day($S, $d->format('Y-m-d')); $c = demo_at($S, (new DateTime($d->format('Y-m-d') . ' 13:00', $S['tz']))->getTimestamp())['cloud'];

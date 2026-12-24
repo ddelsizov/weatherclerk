@@ -21,6 +21,7 @@ foreach (array_keys(demo_stations()) as $d) {
   if ($d !== 'small') { $j = json_decode($get('api.php?q=forecast&lang=en&units=metric', $d), true); $check($code === 200 && count($j['items']) > 9, "$d: forecast"); }
   echo "  $d: " . count($list) . " pages\n";
 }
+foreach (array('us' => '°F', 'metric' => '°C') as $u => $deg) $check(strpos($get("api.php?q=forecast&lang=en&units=$u", 'usa'), $deg) !== false, "forecast texts in $deg");
 // The same weather in °F and inches must give the same values as the °C it was made from
 $j = json_decode($get('api.php?q=station', 'usa'), true); $now = demo_at(demo_station('usa'), $j['files']['realtime']); $check(abs($j['tags']['temp0minuteago'] - $now['temp']) < 0.1, 'usa: °F to °C'); $check(abs($j['tags']['baro0minuteago'] - $now['baro']) < 0.1, 'usa: inHg to hPa'); $check(abs($j['tags']['wind0minuteago'] - $now['wind']) < 0.1, 'usa: mph to m/s');
 $get('api.php?q=own&p=../../settings&lang=en', 'usa'); $check($code === 404, 'own pages: no other files'); foreach (array('settings.php', 'cache/', 'dev/demo.php') as $u) { $get($u, 'usa'); $check($code === 404, "$u is closed"); }
