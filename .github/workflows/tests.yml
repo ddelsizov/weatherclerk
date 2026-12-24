@@ -1,0 +1,30 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  php:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['7.2', '7.4', '8.1', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - run: find . -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: php tests/units.php
+      - run: php tests/site.php
+  browser-code:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx --yes acorn@8 --ecma5 --silent js/app.js && npx --yes acorn@8 --ecma5 --silent js/sky.js && npx --yes acorn@8 --ecma5 --silent js/core.js && npx --yes acorn@8 --ecma5 --silent js/astro.js
+      - run: node tests/astro.js
+      - run: node tests/units.js
+      - run: node tests/languages.js

@@ -1,0 +1,11 @@
+# Your own station: never part of the project
+/settings.php
+/custom/*
+!/custom/README.md
+/data/
+# Saved copies and made-up weather
+/cache/*
+!/cache/.htaccess
+/demo/*
+!/demo/.htaccess
+.DS_Store

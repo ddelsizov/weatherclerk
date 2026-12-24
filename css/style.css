@@ -1,0 +1,416 @@
+/* Weatherclerk. Plain CSS with -ms- flexbox fallbacks for IE10/11; IE9 gets a stacked layout.
+   Accent colours are added by js/app.js (see THEMES). */
+/* Sofia Sans (free, SIL Open Font License, see font/OFL.txt): its normal Cyrillic letters are the Bulgarian ones.
+   One file per alphabet, downloaded only when a page uses it. "Old" is the same font for browsers without WOFF2, such as IE. */
+@font-face{font-family:"Sofia Sans";src:url(../font/sofia-sans-latin.woff2) format("woff2");font-weight:300 700;font-display:swap;size-adjust:102%;unicode-range:U+0000-00FF,U+0102-0103,U+0131,U+0152-0153,U+0218-021B,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215}
+@font-face{font-family:"Sofia Sans";src:url(../font/sofia-sans-cyrillic.woff2) format("woff2");font-weight:300 700;font-display:swap;size-adjust:102%;unicode-range:U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:"Sofia Sans";src:url(../font/sofia-sans-greek.woff2) format("woff2");font-weight:300 700;font-display:swap;size-adjust:102%;unicode-range:U+0370-03FF}
+@font-face{font-family:"Sofia Sans Old";src:url(../font/sofia-sans-400.woff) format("woff");font-weight:400;unicode-range:U+0000-00FF,U+0102-0103,U+0131,U+0152-0153,U+0218-021B,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+0400-045F,U+0490-0491,U+2116,U+0370-03FF}
+@font-face{font-family:"Sofia Sans Old";src:url(../font/sofia-sans-600.woff) format("woff");font-weight:600;unicode-range:U+0000-00FF,U+0102-0103,U+0131,U+0152-0153,U+0218-021B,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+0400-045F,U+0490-0491,U+2116,U+0370-03FF}
+*{box-sizing:border-box}
+html{overflow-y:scroll} /* the scroll bar is always there, so short and long pages line up */
+html{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}
+body{margin:0;background:#e9eef3;color:#1d2730;font:16px/1.5 "Sofia Sans","Sofia Sans Old","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:600}
+h1{font-size:32px}h2{font-size:21px}h3{font-size:17px}
+p{margin:0 0 12px;max-width:70ch}
+table{font-variant-numeric:tabular-nums}
+main,nav,header,footer,section{display:block}
+img{max-width:100%;border:0}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+/* Dark ring with a white line inside, so it shows on any background */
+a:focus,button:focus,select:focus{outline:3px solid #10181f;outline-offset:2px;box-shadow:0 0 0 2px #fff}
+a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:0;box-shadow:none}
+h1:focus,main:focus{outline:0}
+.skip{position:absolute;left:-9999px;top:0;z-index:9;background:#fff;color:#1d2730!important;padding:12px 18px}
+.skip:focus{left:8px;top:8px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.row{display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap}
+.muted{color:#5b6873}
+.nw{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Top bar */
+.wait #app{visibility:hidden}
+/* space for what is still loading, so that the footer does not jump */
+.p-forecast,.p-trends,.p-graphs,.p-history,.p-astronomy,.p-quake,.p-meteoblue{min-height:100vh}.p-uv{min-height:389px}.p-lightning{min-height:312px}.p-status{min-height:565px}
+@media (max-width:640px){.p-meteoblue{min-height:520px}}
+/* The header has no block of its own: it lies on the sky, which is kept dark enough for white text (see AIR in js/sky.js). */
+.bar{position:absolute;left:0;right:0;z-index:5;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.sky>.wrap{padding-top:51px}
+.bar a,.bar button{color:#fff}
+.bar .row{-ms-flex-align:start;align-items:flex-start;-ms-flex-wrap:nowrap;flex-wrap:nowrap}
+.brand{font-size:22px;line-height:26px;font-weight:600;padding:12px 20px 13px 0;white-space:nowrap}
+.brand svg{width:1.1em;height:1.1em;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:9px}
+.nav{-ms-flex:1 1 auto;flex:1 1 auto}
+.nav ul{list-style:none;margin:0;padding:0}
+.nav>ul>li{display:inline-block;position:relative;vertical-align:top}
+.nav a,.nav button{display:block;padding:12px 9px;background:none;border:0;text-align:left;line-height:24px}
+.nav a:hover,.nav button:hover{background:rgba(255,255,255,.12);text-decoration:none}
+.nav>ul>li>a,.nav>ul>li>button{padding:13px 9px 14px}.nav>ul>.on>a,.nav>ul>.on>button{box-shadow:inset 0 -3px 0 #fff}
+.nav button:after{content:"";display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:#fff;border-bottom:0}
+/* The menus are tinted glass; the tint comes from the theme (applyTheme in js/app.js). Browsers that cannot blur what is behind get a solid colour. */
+.nav ul ul{display:none;position:absolute;left:0;top:100%;min-width:230px;margin-top:6px;padding:8px;border-radius:16px;background-color:#123d6b;box-shadow:0 14px 44px rgba(10,30,55,.3),inset 0 0 0 1px rgba(255,255,255,.18);text-shadow:none;-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5)}
+.nav li.open ul{display:block;-webkit-animation:drop .18s ease-out;animation:drop .18s ease-out}
+@-webkit-keyframes drop{from{opacity:0;-webkit-transform:translateY(-6px)}}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+.nav ul ul a{padding:9px 14px;border-radius:10px}
+.nav ul ul .on a{background:rgba(255,255,255,.14)}
+.langs{white-space:nowrap;-ms-flex:none;flex:none;margin-left:auto} /* always the top right corner, whatever the menu does */
+.langs a{display:inline-block;padding:18px 7px 15px;line-height:0;border-bottom:3px solid transparent;vertical-align:top}
+.langs svg{border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.45);vertical-align:middle}.langs span{display:none;line-height:20px;vertical-align:middle;margin-left:7px}
+.langs a:hover{text-decoration:none;border-color:rgba(255,255,255,.45)}.langs a.on{border-color:#fff}
+.shade,.nt{display:none}
+.menu{display:none;background:rgba(255,255,255,.16);border:0;padding:8px 16px;border-radius:22px}
+.menu:before{content:"";display:inline-block;width:15px;height:2px;border-radius:2px;margin-right:10px;vertical-align:5px;background:#fff;box-shadow:0 5px 0 #fff,0 -5px 0 #fff}
+
+/* Sky: js/sky.js paints it on a canvas. The colour here is for the moment before, and for browsers without canvas. */
+.sky{color:#fff;position:relative;overflow:hidden;background:#16304f;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.air{position:absolute;left:0;top:0;width:100%;height:100%}
+.sky .wrap{position:relative;z-index:1}.sky .word,.sky .note{text-shadow:none}
+.town{height:91px}
+@media (min-width:1280px){.town{height:112px}}
+.sky .head{padding:26px 0 0}
+.head h1{font-size:36px}
+.now{-ms-flex-align:center;align-items:center;padding:28px 0 34px}
+.orb{-ms-flex:1 1 60px;flex:1 1 60px;-ms-flex-order:2;order:2;-ms-flex-item-align:stretch;align-self:stretch;min-width:0;min-height:90px} /* free sky: the sun, moon and main clouds are painted here */
+.now>div{margin-right:44px}
+.now>.hl{margin-right:0;margin-left:auto;background:rgba(6,16,30,.42);border-radius:10px;padding:14px 18px 14px 12px;-ms-flex-order:3;order:3;display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center}
+.ex{margin-left:14px;padding-left:18px;border-left:1px solid rgba(255,255,255,.16)} /* today's and yesterday's extremes, beside the thermometer that marks them */
+.cond .ico,.cond .ico svg{display:inline-block;width:36px;height:36px;vertical-align:middle}.cond .ico{margin:-6px 8px -4px -2px}.cond .ico svg{display:block}
+.now .th{width:96px;min-height:160px;-ms-flex:none;flex:none}.th svg{display:block} /* space kept while loading */
+.big{font-size:92px;line-height:1;font-weight:300;letter-spacing:-3px;white-space:nowrap}
+.big sup{font-size:36px;letter-spacing:0;vertical-align:42px;line-height:0;margin-left:4px}
+.cond{font-size:20px;margin-top:8px}
+.word{display:inline-block;padding:1px 11px;border-radius:12px;margin-left:10px;font-size:15px}
+.hl th,.hl td{padding:5px 0 5px 24px;text-align:right;font-weight:400;border:0;color:#fff}
+.hl td b{font-size:21px;font-weight:600;display:block;line-height:1.2}
+/* highs and lows: the colours of the thermometer (WARM in app.js), lighter to stay readable as text */
+.deg0{color:#b4b8fa}.deg1{color:#a4bcfc}.deg2{color:#92c0fc}.deg3{color:#90ccfa}.deg4{color:#90d6e9}.deg5{color:#88d8c8}.deg6{color:#98daab}.deg7{color:#bfdd92}.deg8{color:#ddd67e}.deg9{color:#f2c670}.deg10{color:#f8ad6c}.deg11{color:#f5ac96}.chg .deg{color:inherit}
+.hl tbody th{padding-left:0;text-align:left;white-space:nowrap}.sky .hl thead th{color:#fff}
+.live{font-size:16px;margin:6px 0 0;max-width:none}
+.live button{background:none;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:8px;padding:3px 10px;margin:2px 0 0 4px;font-size:14px}
+.note{display:inline-block;margin:8px 0 0;background:#ffe045;color:#2b2400;padding:2px 10px;border-radius:8px;font-weight:600}
+.note:empty{display:none}
+.now .live{font-size:15px;margin-top:16px;color:#dbe4ee}.now .note{max-width:320px}
+.page .head{padding:22px 0 30px}
+.page .town{height:60px}
+
+/* Sections */
+.sec{padding:28px 0 0}
+.sec>h2,.sec .top h2{margin-bottom:14px}
+main h2{margin-bottom:14px}main *+h2{margin-top:30px}
+
+/* Cards: every group of readings has its own surface. Three in a row, or two with .c2.
+   Widths and floats instead of flex sizes, so IE9-11 lay them out too. */
+.card{background:#fff;border:1px solid #d6dfe7;border-radius:10px;box-shadow:0 1px 3px rgba(24,39,55,.09);padding:18px 20px;min-width:0}
+.box{margin:0 0 18px}.half{max-width:491px}
+.card h2,.card h3{font-size:18px;margin:0 0 14px;line-height:28px}
+.sec>.card>h2{font-size:21px}
+.cols{margin:0 -9px}.cols:after{content:"";display:table;clear:both}
+.col{float:left;width:33.33%;padding:0 9px 18px;display:-ms-flexbox;display:flex}
+.col>.card{width:100%}
+.gr{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column}.gr .chart{margin-top:auto} /* graphs side by side line up, also when the numbers above one take two rows */
+.c2>.col{width:50%}.qk>.col{width:36%}.qk>.w2{width:64%}
+.qk>.col{-ms-flex-align:start;align-items:flex-start}.stack{display:block;padding-bottom:0}
+.hv{margin-left:0;margin-right:0}.hv>div{width:50%;padding-right:20px}.hv>div+div{padding:0 0 0 20px}.hv>.wd{padding:10px}
+
+/* One colour and icon per measurement, the same on every page and in every style.
+   Checked together for colour blindness and for 3:1 against the card, light and dark. */
+.m-temp .mc{color:#d4442a}.m-wind .mc{color:#00907a}.m-hum .mc{color:#8a5cf0}.m-baro .mc{color:#c2447c}.m-rain .mc{color:#1f6fd0}.m-sun .mc{color:#b97a00}.m-moon .mc{color:#5d6b86}.m-quake .mc{color:#d4442a}
+.chip{display:inline-block;position:relative;width:28px;height:28px;margin-right:9px;vertical-align:top}
+.chip:before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;background:currentColor;opacity:.13;border-radius:7px}
+.chip .mi{position:absolute;left:4px;top:4px}
+.card .ic{padding-left:37px}.ic .chip{margin-left:-37px}
+.mi{display:inline-block;vertical-align:-4px}
+
+/* Key figures at the top of a card */
+.lab{display:block;font-size:14px;color:#5b6873;line-height:20px}
+.mid{font-size:26px;line-height:1.25;font-weight:600}.mid small{font-size:15px;font-weight:400;color:#5b6873}
+.figs,.pair{display:-ms-flexbox;display:flex;margin:0 0 10px}
+.figs>div,.pair>div{width:50%;padding-right:12px}
+.figs>div+div,.pair>div+div{border-left:1px solid #dde3e8;padding:0 0 0 14px}
+.figs .mid,.pair .mid{display:block;white-space:nowrap}.figs .mid{font-size:24px}.figs .mid small{font-size:14px}.pair>.m-hum{width:43%;padding-right:10px}.pair>.m-baro{width:57%}
+.pair{-ms-flex-wrap:nowrap;flex-wrap:nowrap}.pair .mid{font-size:24px;white-space:nowrap}
+.spark{display:block;width:100%;height:36px}.sp{display:block;min-height:40px;padding-top:4px}.figs+.sp{margin-top:-10px;padding-top:14px;min-height:50px}.pair{margin:0}.pair .sp{padding-top:14px;min-height:50px}
+.cap{font-size:14px;line-height:22px;margin:4px 0}.cap .tag{margin-left:6px;vertical-align:top}.card h3.lab{font-size:14px;font-weight:400;margin:6px 0 0;line-height:20px}
+.end{margin:10px 0 0}
+.arc{display:block;min-height:124px}.arc svg{display:block;width:100%;max-width:240px;margin:2px auto 12px}
+.uvs{position:relative;height:10px;margin:4px 0 8px;font-size:0}.uvf>div{width:36%}.uvf>div+div{width:64%;white-space:nowrap}.home [data-v=uvB]{display:block;min-height:22px;overflow:hidden;margin:0 -3px;padding:0 3px}
+.uvs i{display:inline-block;height:10px}.uvs i:first-child{border-radius:5px 0 0 5px}.uvs i:nth-last-child(2){border-radius:0 5px 5px 0}
+.uvs b{position:absolute;top:-4px;width:6px;height:18px;margin-left:-3px;background:#1d2730;border:1px solid #fff;border-radius:3px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:8px 10px 8px 0;border-bottom:1px solid #dde3e8;text-align:left;vertical-align:top;font-weight:400}
+thead th{font-weight:600;color:#44515c;border-bottom:2px solid #c4ced6;vertical-align:bottom}
+.kv td{text-align:right;padding-right:0;font-weight:600}
+.kv td small,.kv th small{font-weight:400;color:#5b6873;font-size:14px}
+.kv td{white-space:nowrap;padding-left:12px}.kv .wh{display:block;line-height:20px} /* when it happened: under the name, so that all values keep to the right edge */
+.kv tr:last-child th,.kv tr:last-child td{border-bottom:0}
+.home .kv th{padding-right:0}.home .kv tr:last-child th,.home .kv tr:last-child td{padding-bottom:0}.home .first{padding-top:0}.home .first+.sec{padding-top:18px}
+.num th,.num td{text-align:right}.num th:first-child,.num td:first-child{text-align:left}
+/* A shadow at the edge shows when there is more of the table to the side */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:700px){.scroll{background:linear-gradient(to right,#fff 40%,rgba(255,255,255,0)) -2px 0/42px 100% no-repeat local,linear-gradient(to left,#fff 40%,rgba(255,255,255,0)) calc(100% + 2px) 0/42px 100% no-repeat local,linear-gradient(to right,rgba(29,39,48,.3),rgba(29,39,48,0)) 0 0/14px 100% no-repeat scroll,linear-gradient(to left,rgba(29,39,48,.3),rgba(29,39,48,0)) 100% 0/14px 100% no-repeat scroll}} /* shading at the side where a wide table continues */
+.cur0 td{background:#eef3f7}.cur0 td:first-child{padding-left:8px;border-radius:6px 0 0 6px}
+.num .tx{text-align:left}.wet{font-weight:600}
+.up,.dn{display:inline-block;width:0;height:0;border:6px solid transparent;margin-left:7px;vertical-align:1px}
+.up{border-bottom-color:#d2452f;border-top:0}.dn{border-top-color:#2f78c4;border-bottom:0}
+.sky .up{border-bottom-color:#ffc9b8}.sky .dn{border-top-color:#a9d4ff}
+.up.n,.dn.n{border-left-width:5px;border-right-width:5px}.up.n{border-bottom-color:#5b6873}.dn.n{border-top-color:#5b6873}
+/* The words have lines of their own, so the card keeps its height whatever the wind does. As tall as the figures and the small line beside it. */
+.wind{-ms-flex-align:center;align-items:center;-ms-flex-wrap:nowrap;flex-wrap:nowrap;white-space:nowrap}
+.wind svg{display:block;width:100px;height:100px}.wind>span{width:122px;height:100px;-ms-flex-negative:0;flex-shrink:0}
+.wind strong{display:block;min-height:24px;line-height:24px}.wind .mid{font-size:24px;line-height:30px}.wind .lab{line-height:21px}.wind{height:100px}
+.moon{-ms-flex-align:center;align-items:center;-ms-flex-wrap:nowrap;flex-wrap:nowrap;margin-bottom:14px;min-height:98px}.moon svg{width:88px;height:88px;margin-right:16px;display:block}.moon .mid{font-size:21px}
+.chg{color:#0a7d33;transition:color .3s}.sky .chg{color:#b6ff9e;background:rgba(0,0,0,.25);border-radius:3px}.sky .ico .chg,.sky .th .chg{background:none}
+.rs{fill:none;stroke:#8a99a6}.rf{fill:#8a99a6}.cn{fill:#b8341f}.cs{fill:#235fa0}
+.lbl{fill:#5f6c77}.pt{fill:#1d2730}
+.tag{display:inline-block;padding:0 9px;border-radius:12px;font-weight:600;font-size:14px;line-height:22px;letter-spacing:0;vertical-align:middle}
+
+/* Alerts */
+.al{padding:10px 0;background:#e3f3e6;color:#14532a}
+.al a{color:inherit;text-decoration:underline}
+.l0{background:#eef2f5;color:#1d2730}.l2{background:#ffe045;color:#2b2400}.l3{background:#ff9d1c;color:#2b1700}.l4{background:#c81414;color:#fff}
+.albox{padding:18px 20px;margin-bottom:16px;border-radius:10px}
+.albox p:last-child{margin:0}.albox h2{margin:0 0 6px}
+.msg{padding:14px 16px;background:#eef2f5;margin:10px 0;border-radius:8px}
+
+/* Forecast */
+.fc{margin:0 -5px}
+.day{-ms-flex:1 1 130px;flex:1 1 130px;margin:0 5px 10px;padding:12px 8px;text-align:center;min-width:0;background:#f3f6f9;border-radius:8px}
+.day svg{width:72px;height:72px;display:block;margin:2px auto}
+.tt{font-size:21px;margin-bottom:4px}.t{font-weight:600}
+.two{margin:0 -14px 8px}
+.two>div{-ms-flex:1 1 380px;flex:1 1 380px;padding:0 14px 14px;min-width:0}
+.two svg{width:80px;height:80px;float:left;margin:-4px 14px 8px 0}
+.two h3{margin:0;line-height:1.3}
+.two p{margin:4px 0 0;overflow:hidden}
+.hi{color:#b8341f}.lo{color:#235fa0}
+.ic-s{fill:#f3ab13;stroke:#f3ab13}.ic-m{fill:#d9c46c}.ic-c{fill:#9aabb8}.ic-d{stroke:#2f78c4;fill:none}.ic-w{stroke:#8ba6bb;fill:none}.ic-t{fill:#f3ab13}
+.sky .ic-s{fill:#ffcf4d;stroke:#ffcf4d}.sky .ic-m{fill:#f6ecc4}.sky .ic-c{fill:#fff}.sky .ic-d{stroke:#b9dcff}.sky .ic-w{stroke:#fff}.sky .ic-t{fill:#ffcf4d}
+
+/* Charts: the colour is set on the drawing (.mc), the parts take it over */
+.tabs{margin:0 0 10px}
+.tabs button{background:#fff;border:1px solid #c4ced6;padding:7px 11px;margin:0 5px 8px 0;border-radius:8px}
+.tabs button:hover{background:#f3f6f9}
+.tabs .mc{margin-right:5px}
+.tabs button.on{background:#f3f6f9;border-color:#1d2730;box-shadow:inset 0 0 0 1px #1d2730;font-weight:600}
+.mag button.on{color:#fff;border-color:transparent;box-shadow:none}
+.stats{min-height:34px}.st{display:inline-block;margin:0 14px 4px 0}.st:last-child{margin-right:0}.st .lab{display:inline}.st b{font-size:19px;font-weight:600}.st small{font-size:14px;color:#5b6873}
+.chart{position:relative;width:100%;min-height:200px}
+.chart svg{display:block;width:100%}
+.chart text{font-size:13px;fill:#5b6873}
+.mc .cold{fill:#1f6fd0}.dark .mc .cold{fill:#4aa3f5} /* the day's lowest temperature */
+.chart .pt{font-weight:600;fill:#1d2730}.chart .halo{font-weight:600;fill:#fff;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.chart .none{font-size:16px}
+.grid{stroke:#e3e8ec;stroke-width:1}.base{stroke:#b7c2cb;stroke-width:1}
+.ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.br,.ar,.dot{fill:currentColor}.ar{opacity:.14}.ring{stroke:#fff}
+.cur{stroke:#7d8a95;stroke-width:1}
+.tip{position:absolute;top:0;background:#1d2730;color:#fff;padding:5px 10px;border-radius:6px;font-size:14px;white-space:nowrap;pointer-events:none;display:none}
+.wd{display:block;background:#f3f5f7;text-align:center;padding:10px;border-radius:8px}
+.wd img{display:block;margin:0 auto}
+.uvt .trk{width:100%;padding:8px 16px;vertical-align:middle}.trk div{background:#eef2f5;border-radius:6px;height:14px}.trk span{display:block;height:14px;min-width:4px;border-radius:6px}.uvt tr:last-child>*{border-bottom:0}
+
+.mb{position:relative}.mb iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0} /* Meteoblue, lightning map */
+.lmap{height:440px;margin:0 0 14px}#lt td{white-space:nowrap}
+.here{position:absolute;left:50%;top:50%;margin:-9px 0 0 9px;padding:0 5px;border-radius:4px;background:#fff;color:#182737;font-size:13px;line-height:18px;pointer-events:none} /* the map is centred on the town and cannot be moved */
+.here i{position:absolute;left:-15px;top:3px;width:8px;height:8px;border:2px solid #fff;border-radius:50%;background:#c22f2f}
+
+/* Reports */
+/* A term with an explanation, the explanation itself, and the glossary */
+.gl{display:inline;padding:0;border:0;background:none;text-align:left;cursor:help;text-decoration:underline;-webkit-text-decoration:underline dotted;text-decoration:underline dotted;text-decoration-color:#8a97a3;text-underline-offset:4px}
+.gl:hover,.gl[aria-expanded=true]{text-decoration-color:currentColor}
+.gtip{display:none;position:absolute;z-index:4;width:320px;max-width:calc(100% - 20px);padding:14px 16px;border-radius:12px;background:#fff;color:#1d2730;border:1px solid #c4ced6;box-shadow:0 12px 34px rgba(15,30,50,.24);font-size:15px;line-height:22px}
+.gtip p{margin:4px 0 8px}.gtip a{text-decoration:underline}
+.dark .gtip,.dark.wait .gtip{background:#26323b;color:#dfe5ea;border-color:#43525e}
+.gls>div{padding:14px 0 0;border-top:1px solid #dde3e8;margin-top:14px}.gls h3{margin:0 0 4px;scroll-margin-top:24px}.gls h3:focus{outline:0}.gls p{margin-bottom:0;max-width:680px}
+.gls .on{border-left:4px solid #2f6db5;padding-left:14px}.dark .gls>div{border-color:#36444f}.dark .gls .on{border-left-color:#8fc3f7}
+.pick{margin:0 0 20px;max-width:none}
+select{height:42px;padding:0 10px;border:1px solid #7d8a95;border-radius:8px;background:#fff;color:#1d2730;max-width:100%}
+.btn{color:#fff;border:0;border-radius:8px;padding:9px 18px;min-height:42px}
+.num .lnk{margin:-4px 0}.lnk{background:none;border:0;padding:4px 0;text-decoration:underline;text-align:left}
+tr.det>td{background:#f3f5f7;padding:14px}
+tr.det .kv td{font-weight:400;padding-right:0}
+.code{margin:0 0 18px;padding:12px 14px;overflow-x:auto;background:#f1f5f8;border:1px solid #d6dfe7;border-radius:8px;font:14px/21px Menlo,Consolas,"DejaVu Sans Mono",monospace}
+code{font:.88em Menlo,Consolas,"DejaVu Sans Mono",monospace;background:#e9eff4;border-radius:4px;padding:1px 4px}.dark code{background:#2b363f}
+.adr{display:block;font-size:14px;color:#5b6873;word-wrap:break-word;overflow-wrap:anywhere}.dark .adr{color:#9fadb8}.t-blue .adr{color:#4c6178}.adrs li{margin:0 0 8px}
+.links a,.more{display:inline-block;padding:4px 0}.links ul{margin:0;padding-left:20px}ul.links{padding-left:40px}
+.ok{color:#14703a;font-weight:600}.bad{color:#b3261e;font-weight:600}
+
+/* Sun and moon: day chart, tiles for phases and seasons, bar of the year */
+.sk-d{fill:#dcedfb;stop-color:#dcedfb}.sk-g{fill:#fbdfb4;stop-color:#fbdfb4}.sk-t{fill:#c9d1ea;stop-color:#c9d1ea}.sk-n{fill:#a9b6d0;stop-color:#a9b6d0}.dcg{stroke:#1d2730;stroke-opacity:.12}.dch{stroke:#5f6c77;stroke-width:1.5}.dcu{fill:#fff;fill-opacity:.62}
+.dcfs{stop-color:#f0a21c}.dcfm{stop-color:#7f90b4}.dcw{opacity:.22}.dcn{stroke:#1d2730;stroke-opacity:.35;stroke-width:1.2}
+.dcs,.dcm{fill:none;stroke-width:2.6;stroke-linejoin:round;stroke:#b06f00}.dcm{stroke:#46587a}.dcS{fill:#e79a00;stroke:#fff;stroke-width:1.5}.dcM{fill:#46587a;stroke:#fff;stroke-width:1.5}.dcc{stroke:#1d2730;stroke-width:1.4}
+#dc{cursor:crosshair;overflow:hidden;-ms-touch-action:pan-y;touch-action:pan-y}#dcr{min-height:34px;font-variant-numeric:tabular-nums}.dct{min-width:150px}.dcb{min-width:225px}#dcr svg{vertical-align:-2px;margin-right:3px}.dck{margin:8px 0 0}.dck .ky{display:inline-block;margin-right:18px}.dck .ky svg:last-of-type{margin-left:0}.dark .ky rect{stroke:#566672}
+.tls{display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;margin:0 -6px}
+.tl{-ms-flex:1 1 200px;flex:1 1 200px;margin:6px;padding:14px;min-width:0;border:1px solid #dde3e8;border-radius:10px;box-sizing:border-box}.tl h3{margin:0 0 4px;font-size:16px;line-height:1.3}.tl p{margin:0 0 4px}.tl svg{display:block;width:56px;height:56px;margin:0 0 10px}
+.tl.on{background:#f3f6f9;border-color:#5f6c77;box-shadow:inset 0 0 0 1px #5f6c77}.tl .tag{background:#1d2730;color:#fff}.tl small{font-size:14px;color:#5b6873}
+.sw{display:block;width:34px;height:6px;border-radius:3px;margin:0 0 10px}.s0{background:#5fa04a}.s1{background:#e0a100}.s2{background:#c0602c}.s3{background:#4f86bd}
+.yc0{stop-color:#5fa04a;fill:#5fa04a}.yc1{stop-color:#e0a100;fill:#e0a100}.yc2{stop-color:#c0602c;fill:#c0602c}.yc3{stop-color:#4f86bd;fill:#4f86bd}
+.yca{fill-opacity:.2}.ycl{fill:none;stroke-width:3.5;stroke-linejoin:round}.ycd{stroke:#fff;stroke-width:2}.ycn{fill:#1d2730;stroke:#fff;stroke-width:2}.dark .ycd{stroke:#1b242b}.dark .ycn{fill:#fff;stroke:#1b242b}
+#yc{cursor:crosshair;overflow:hidden;-ms-touch-action:pan-y;touch-action:pan-y;margin-bottom:16px}#ycr{font-variant-numeric:tabular-nums}#ycr .ycq{min-width:64px}
+.tl .sd{display:-ms-flexbox;display:flex;-ms-flex-pack:justify;justify-content:space-between;margin:0;padding:2px 0;font-size:14px;line-height:20px;color:#5b6873}.sd b{font-weight:600;color:#1d2730;white-space:nowrap;margin-left:8px}.sd+.tag{margin-top:8px}.sea .tl{padding:14px 11px}.sea h3{font-size:15px}.dark .tl .sd{color:#9fadb8}.dark .sd b{color:#dfe5ea}
+.dark .sk-d{fill:#28506e;stop-color:#28506e}.dark .sk-g{fill:#6a4c33;stop-color:#6a4c33}.dark .sk-t{fill:#27325a;stop-color:#27325a}.dark .sk-n{fill:#0f1624;stop-color:#0f1624}.dark .dcfm{stop-color:#9fb2d6}.dark .dcn{stroke:#fff}.dark .dcg{stroke:#fff}.dark .dch{stroke:#9fadb8}.dark .dcu{fill:#1b242b;fill-opacity:.62}.dark .dcs{stroke:#f5bd45}.dark .dcm{stroke:#c3d0e4}.dark .dcS{fill:#f5bd45;stroke:#1b242b}.dark .dcM{fill:#dfe7f3;stroke:#1b242b}.dark .dcc{stroke:#fff}
+.dark .tl{border-color:#36444f}.dark .tl.on{background:#26323b;border-color:#9fadb8;box-shadow:inset 0 0 0 1px #9fadb8}.dark .tl .tag{background:#dfe5ea;color:#14202a}.dark .tl small{color:#9fadb8}
+.t-blue .tl{border-color:#c9d8e8}.t-blue .tl.on{background:#e2edf8;border-color:#175a9c;box-shadow:inset 0 0 0 1px #175a9c}.t-blue .tl .tag{background:#175a9c}
+.tw th[scope=col]{text-align:right;padding-right:0;font-weight:400;color:#5b6873;font-size:14px}.tw td{white-space:nowrap;padding-left:14px}.tw tbody th:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;background:#e79a00}.tw .bh th:before{background:#3f6fc4}.tw .th th:before{background:#8a93b8}
+.card .twh{margin:20px 0 6px;font-size:16px}.tw+.muted,.tls+.muted{margin-top:12px}
+.mdb{position:relative;height:8px;margin:22px 0 10px;border-radius:4px;background:#c3cde0}.mdb b{position:absolute;top:-6px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#46587a;border:2px solid #fff}.mdl{display:-ms-flexbox;display:flex;-ms-flex-pack:justify;justify-content:space-between;font-size:14px;margin:0 0 4px}.mdl span+span{text-align:right}
+.dark .mdb{background:#43515d}.dark .mdb b{background:#f0e6b8;border-color:#1b242b}
+.tw thead td,.tw thead th{padding-top:0}
+.tl .tag.sm,.dark .tl .tag.sm,.t-blue .tl .tag.sm{background:#f0e6b8;color:#3a3000}
+.dark .tw th[scope=col]{color:#9fadb8}
+@media (max-width:640px){.tw td{white-space:normal;width:1%;min-width:62px}.tw tbody th{white-space:nowrap}#dcr .st{display:block;margin-right:0;min-width:0;height:30px;line-height:30px;white-space:nowrap}.tl{-ms-flex:1 1 100%;flex:1 1 100%;display:-ms-flexbox;display:flex;padding:12px}.tl>div{-ms-flex:1;flex:1;min-width:0}.tl svg{-ms-flex:none;flex:none;margin:0 14px 0 0}.tl .sw{-ms-flex:none;flex:none;width:6px;height:auto;margin:0 12px 0 0}}
+
+/* Earthquake map */
+.eqw{margin:0 -16px}.eqm{position:relative;-ms-flex:1 1 440px;flex:1 1 440px;max-width:580px;margin:0 16px;min-width:0;cursor:crosshair}.eqm>svg{display:block;width:100%}
+.eqi{-ms-flex:1 1 280px;flex:1 1 280px;margin:0 16px;min-width:0}
+.sea{fill:#dfebf4}.land{fill:#fbfaf6;stroke:#a9b6c1;stroke-width:.6;stroke-linejoin:round}.ring0{fill:none;stroke:#7d8a95;stroke-width:.7;stroke-dasharray:2 3}
+.eqm text{font-size:10px}.eqm .cc{fill:#5f6c77;font-size:9px;font-weight:600;letter-spacing:.5px}.eqm .km{font-size:8.5px;font-weight:600}.eqm .kmh{fill:#fbfaf6;stroke:#fbfaf6;stroke-width:4;stroke-linejoin:round}.eqm .ctn{font-size:8.5px;fill:#33404b}.cty{fill:#33404b}.eqm .tip{white-space:normal;max-width:220px;max-width:min(260px,80%);box-sizing:border-box}
+.eqhome{stroke:#1d2730;stroke-width:2.6;fill:none}#eqline{stroke:#1d2730;stroke-width:1.2;fill:none}#eqs{fill:none;stroke:#1d2730;stroke-width:1.8}
+.eq{color:#5b6873;fill:currentColor;fill-opacity:.65;stroke:currentColor;stroke-width:.9}.eq.old{fill-opacity:.12;stroke-width:1.2}
+/* One colour per magnitude; neighbours differ for colour-blind readers too */
+.eq.q1{color:#4f86bd}.eq.q2{color:#c08400}.eq.q3{color:#c4301f}.eq.q4{color:#7d1470}.eq.q5{color:#2d1045}
+.mg{display:inline-block;min-width:40px;padding:1px 8px;border-radius:7px;font-weight:600;text-align:center;color:#14202a}.mg.q1{background:#9cc0e4}.mg.q2{background:#e6b040}.mg.q3{background:#c4301f;color:#fff}.mg.q4{background:#7d1470;color:#fff}.mg.q5{background:#2d1045;color:#fff}
+.keys .mg{margin:0 6px 0 0;font-size:14px;white-space:nowrap}.eq.sel{fill-opacity:1}
+.on .eq{opacity:.45}.on .eq.sel{opacity:1}
+.eqh{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;min-height:72px;margin-bottom:6px;font-size:15px}.eqh>.mg{-ms-flex:none;flex:none;min-width:64px;height:64px;line-height:64px;margin-right:14px;padding:0;border-radius:12px;font-size:28px}.eqh h3{margin:0;line-height:1.25}
+.eqn button{background:none;border:1px solid #a9b6c1;border-radius:8px;padding:7px 13px}.eqn button:disabled{opacity:.45;cursor:default}.eqn span{display:inline-block;min-width:86px;text-align:center}
+.keys svg{vertical-align:-3px;margin-right:6px}.keys svg+svg,.keys svg:last-of-type{margin-left:18px}
+#eqt tbody tr{cursor:pointer}.eqr td{background:#edf2f6}
+.dark .sea{fill:#14212c}.dark .land{fill:#2b3740;stroke:#566672}.dark .eqm .cc{fill:#93a1ac}.dark .eqm .kmh{fill:#2b3740;stroke:#2b3740}.dark .eqm .ctn{fill:#d3dbe1}.dark .cty{fill:#d3dbe1}.dark .eqhome,.dark #eqline,.dark #eqs{stroke:#fff}.dark .eq{color:#9fadb8}.dark .eq.q1{color:#7fb2e0}.dark .eq.q2{color:#f5c84c}.dark .eq.q3{color:#f2694f}.dark .eq.q4{color:#c86be0}.dark .eq.q5{color:#ffffff}.dark .mg.q1{background:#7fb2e0;color:#14202a}.dark .mg.q2{background:#f5c84c;color:#14202a}.dark .mg.q3{background:#f2694f;color:#14202a}.dark .mg.q4{background:#c86be0;color:#14202a}.dark .mg.q5{background:#ffffff;color:#14202a}.dark .eqn button{border-color:#566672}.dark .eqr td{background:#2b3740}
+.t-blue .eqr td{background:#e2edf8}
+
+/* Footer */
+.foot{position:relative;background-color:#1d2730;background-image:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.34));color:#fff;margin-top:24px;padding:34px 0 18px;font-size:15px}
+/* Two lines of hills above it, in the footer's own colour. Older browsers get a straight edge. */
+@supports ((-webkit-mask-size:100% 100%) or (mask-size:100% 100%)){
+  .foot{margin-top:76px;padding-top:26px}
+  .foot:before,.foot:after{content:"";position:absolute;left:0;right:0;bottom:100%;height:52px;margin-bottom:-1px;background-color:inherit;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+  .foot:before{opacity:.35;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 52' preserveAspectRatio='none'%3E%3Cpath d='M0 30C110 6 210 4 330 20S560 44 690 24 930 0 1040 12s120 16 160 18V52H0z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 52' preserveAspectRatio='none'%3E%3Cpath d='M0 30C110 6 210 4 330 20S560 44 690 24 930 0 1040 12s120 16 160 18V52H0z'/%3E%3C/svg%3E")}
+  .foot:after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 52' preserveAspectRatio='none'%3E%3Cpath d='M0 40C140 46 250 22 400 24s240 24 380 22 210-26 300-22 90 10 120 14V52H0z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 52' preserveAspectRatio='none'%3E%3Cpath d='M0 40C140 46 250 22 400 24s240 24 380 22 210-26 300-22 90 10 120 14V52H0z'/%3E%3C/svg%3E")}
+  @media (max-width:640px){.foot{margin-top:60px}.foot:before,.foot:after{height:36px}}
+}
+.foot a{color:#fff}.fb span a{text-decoration:underline}.foot p{margin:0}.foot ul{list-style:none;margin:0;padding:0}
+.ftc{display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;margin:0 -16px}
+.ftc>div{-ms-flex:1 1 150px;flex:1 1 150px;padding:0 16px 24px}.ftc>.fa{-ms-flex:2 1 250px;flex:2 1 250px}.fa p{max-width:320px}
+.ftc>.fs{-ms-flex:1 1 210px;flex:1 1 210px}
+.foot .fh{font-weight:600;font-size:16px;color:#fff;margin:0 0 8px}
+.foot li a{display:inline-block;padding:6px 0}
+.tile{width:32px;height:32px;border-radius:7px;vertical-align:middle;margin-right:11px}.wt{background:#fff;padding:3px}
+.foot select{width:100%;max-width:200px;background-color:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);border-radius:12px;color:#fff}.foot option{background:#fff;color:#14263a}
+.fb{display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;-ms-flex-align:center;align-items:center;border-top:1px solid rgba(255,255,255,.18);padding-top:10px}
+.fb>*{margin:0 26px 0 0;padding:6px 0}.fb img{display:block}.fb>.totop{margin:0 0 0 auto}
+.totop:before{content:"";display:inline-block;margin-right:8px;vertical-align:2px;border:5px solid transparent;border-bottom-color:currentColor;border-top:0}
+
+/* Dark and Black styles */
+.dark{background:#10161b;color:#dfe5ea}
+.dark .card{background:#1b242b;border-color:#2e3b45;box-shadow:none}.dark .day,.dark .cur0 td{background:#243039}.dark .wd,.dark .trk div{background:#2b363f}
+.dark .m-temp .mc,.dark .m-quake .mc{color:#ec6a52}.dark .m-wind .mc{color:#00a888}.dark .m-hum .mc{color:#9887ef}.dark .m-baro .mc{color:#d9568f}.dark .m-rain .mc{color:#338ced}.dark .m-sun .mc{color:#d28e05}.dark .m-moon .mc{color:#9fadc4}
+.dark .chip:before{opacity:.2}.dark .ring{stroke:#1b242b}.dark .pt,.dark .chart .pt{fill:#dfe5ea}.dark .chart .halo{fill:#1b242b;stroke:#1b242b}
+.dark .figs>div+div,.dark .pair>div+div{border-color:#36444f}.dark .lab,.dark .mid small,.dark .st small{color:#9fadb8}.dark .hl .lab{color:#fff}
+.dark .muted,.dark .kv td small,.dark .kv th small,.dark .chart text,.dark .lbl{color:#9fadb8;fill:#9fadb8}
+.dark th,.dark td{border-color:#2b363f}.dark thead th{color:#c0cad2;border-color:#43515d}
+.dark .scroll{background:none}.dark .tabs button{background:#1b242b;border-color:#43515d}.dark .tabs button.on{background:#2b3a45;border-color:#dfe5ea;box-shadow:inset 0 0 0 1px #dfe5ea}.dark .mag button.on{border-color:transparent;box-shadow:none}.dark .grid{stroke:#263038}.dark .base{stroke:#55636f}
+.dark .al{background:#173822;color:#bfe8ca}.dark .al.l0{background:#1c252c;color:#dfe5ea}.dark .al.l2{background:#ffe045;color:#2b2400}.dark .al.l3{background:#ff9d1c;color:#2b1700}.dark .al.l4{background:#c81414;color:#fff}
+.dark .msg,.dark tr.det>td{background:#243039}.dark .cn{fill:#ff9d88}.dark .cs{fill:#8fc3f7}.dark .hi{color:#ff9d88}.dark .lo{color:#8fc3f7}
+.dark .chg{color:#7fe39c}.dark .ok{color:#7fe39c}.dark .bad{color:#ff9a92}.dark .foot{background-color:#1f2a32;color:#d5dce2}
+.dark .up{border-bottom-color:#ff8a73}.dark .dn{border-top-color:#7db9f5}.dark .up.n{border-bottom-color:#9fadb8}.dark .dn.n{border-top-color:#9fadb8}
+
+/* Black: links are grey like the text, so they are underlined */
+main p a,main td a{text-decoration:underline;text-underline-offset:2px}main p .more{text-decoration:none}main p .more:hover{text-decoration:underline}
+.t-black main a,.t-black main .lnk,.t-black main p .more{text-decoration:underline;text-decoration-color:#7a8791}.t-black main a:hover{text-decoration-color:currentColor}
+
+/* Blue: navy bars, one clear blue for links and buttons, and cool greys tinted with the same blue */
+.t-blue{background:#e6eef7;color:#14263a}
+.t-blue .btn,.t-blue .mag button.on{background:#175a9c}
+.t-blue .card{border-color:#c9d8e8;box-shadow:0 1px 3px rgba(18,61,107,.1)}
+.t-blue .day,.t-blue .cur0 td,.t-blue .msg,.t-blue tr.det>td{background:#edf4fb}.t-blue .trk div,.t-blue .wd{background:#e2ebf5}
+.t-blue .lab,.t-blue .muted,.t-blue .mid small,.t-blue .st small,.t-blue .kv td small,.t-blue .kv th small{color:#4c6178}.t-blue .hl .lab{color:#fff}
+.t-blue .card h2,.t-blue .card h3,.t-blue main h2{color:#123d6b}.t-blue .card h3.lab{color:#4c6178}
+.t-blue th,.t-blue td{border-color:#d8e3ee}.t-blue thead th{color:#2c4a69;border-color:#a9bfd6}
+.t-blue .tabs button{border-color:#b4c8dc}.t-blue .tabs button:hover{background:#edf4fb}.t-blue .tabs button.on{background:#e2edf8;border-color:#175a9c;box-shadow:inset 0 0 0 1px #175a9c;color:#123d6b}.t-blue .mag button.on{background:#175a9c;color:#fff}
+.t-blue .grid{stroke:#dde7f1}.t-blue .base{stroke:#a9bfd6}.t-blue .chart text,.t-blue .lbl{fill:#4c6178}.t-blue .chart .pt,.t-blue .pt{fill:#14263a}.t-blue .chart .halo{fill:#fff}
+.t-blue .albox h2,.dark .albox h2{color:inherit} /* the heading takes the text colour of its warning level */
+.t-blue .lo{color:#175a9c}.t-blue .foot{background-color:#28588c;color:#e6eef7}
+
+.nav>ul{white-space:nowrap}.nav ul ul{white-space:normal}
+/* The header stays one row, whatever the language: first the free sky gives way, then the weather text wraps. */
+@media (min-width:761px){.now{-ms-flex-wrap:nowrap;flex-wrap:nowrap}.now>.tnow{-ms-flex:0 1 auto;flex:0 1 auto;min-width:0}.now>.orb{-ms-flex:1 1000 60px;flex:1 1000 60px;min-width:36px;margin-right:22px}.now>.hl{-ms-flex:none;flex:none}}
+/* A menu that does not fit beside the name (fitBar in js/app.js): less space, smaller letters, at last a shortened name */
+.t1 .nav>ul>li>a,.t1 .nav>ul>li>button{padding-left:6px;padding-right:6px}.t1 .brand{padding-right:12px}.t1 .langs a{padding-left:4px;padding-right:4px}
+.t2 .nav>ul>li>a,.t2 .nav>ul>li>button,.t3 .nav>ul>li>a,.t3 .nav>ul>li>button{padding-left:5px;padding-right:5px;font-size:15px}.t2 .brand,.t3 .brand{font-size:19px;padding-right:9px}.t2 .langs a,.t3 .langs a{padding-left:3px;padding-right:3px}
+.t3 .brand{-ms-flex:0 1 auto;flex:0 1 auto;min-width:130px;overflow:hidden;text-overflow:ellipsis}.t3 .nav{-ms-flex:1 0 auto;flex:1 0 auto}
+@media (max-width:980px){
+  .now>div{margin-right:22px}
+  .bar .row{-ms-flex-align:center;align-items:center;-ms-flex-wrap:wrap;flex-wrap:wrap}
+  .sky>.wrap{padding-top:56px}
+  .menu{display:inline-block;margin-left:auto}
+  .brand{-ms-flex:1 1 auto;flex:1 1 auto;padding-right:0}
+  /* The menu floats over the page, as tall as its links; the page behind it goes a little darker and stays still. */
+  .nav{position:fixed;z-index:2;top:10px;right:10px;width:300px;max-width:calc(100% - 20px);max-height:calc(100% - 20px);padding-bottom:12px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-radius:20px;background-color:#123d6b;box-shadow:0 14px 44px rgba(10,30,55,.32),inset 0 0 0 1px rgba(255,255,255,.18);text-shadow:none;-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);visibility:hidden;opacity:0;-webkit-transform:translateY(-8px) scale(.95);-ms-transform:translateY(-8px) scale(.95);transform:translateY(-8px) scale(.95);-webkit-transform-origin:100% 0;transform-origin:100% 0;transition:transform .24s cubic-bezier(.2,.8,.3,1),opacity .18s,visibility 0s .24s}
+  .bar.open .nav{visibility:visible;opacity:1;-webkit-transform:none;-ms-transform:none;transform:none;transition:transform .28s cubic-bezier(.2,.8,.3,1),opacity .18s}
+  .shade{display:block;position:fixed;z-index:1;top:0;right:0;bottom:0;left:0;background:#0c2036;opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .22s}
+  .bar.open .shade{opacity:.22;visibility:visible;transition:opacity .22s}
+  .still{overflow:hidden;scrollbar-gutter:stable}
+  .nt{display:block;position:relative;padding:14px 22px 8px;font-size:15px;line-height:24px}.nt strong{font-weight:500}
+  .nav .nx{position:absolute;right:8px;top:4px;width:44px;height:44px;padding:12px;border-radius:12px}.nav .nx:after{content:none}
+  .nx svg{display:block;width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+  .nav>ul>li{display:block;margin:0 10px}.nav>ul>li>a,.nav>ul>li>button{position:relative;width:100%;padding:10px 12px;border-radius:12px}
+  .nav>ul>.on>a,.nav>ul>.on>button{box-shadow:none;font-weight:600}.nav>ul>.on>a{background:rgba(255,255,255,.14)}
+  .nav li>button:after{position:absolute;right:14px;top:20px;margin:0}.nav li.open>button:after{border-top:0;border-bottom:4px solid #fff}
+  .nav ul ul{position:static;margin:0;padding:0 0 4px;min-width:0;border-radius:0;background:none!important;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .nav ul ul a{padding:9px 12px 9px 26px;border-radius:12px}
+  .langs{-ms-flex-order:2;order:2;margin-left:12px}
+}
+@media (min-width:641px) and (max-width:980px){.now{padding-top:46px}} /* room for the sun between the languages and the panel */
+@media (max-width:980px){.col{width:50%}}
+@media (max-width:900px){.qk>.col,.qk>.w2{width:100%}}
+@media (max-width:640px){
+  .col,.c2>.col{width:100%;padding-bottom:14px}.box{margin-bottom:14px}
+  .card{padding:16px}
+  .sec{padding-top:20px}
+  .hv>div,.hv>div+div{width:100%;padding:0}.stack{padding-bottom:0!important}
+  .figs .mid,.pair .mid{font-size:24px}
+  .uvt .trk{display:none}.uvt td{text-align:right}
+  .wrap{padding:0 16px}
+  .brand{font-size:19px}
+  .sky>.wrap{padding-top:82px}
+  .langs{margin-left:0;-ms-flex:1 0 100%;flex:1 0 100%;margin:-8px 0 0 -7px}
+  .langs a{padding:6px 12px 8px 0;margin:0 6px 0 7px}.langs span{display:inline-block}
+  .head h1{font-size:28px}
+  .big{font-size:66px}.big sup{font-size:28px;vertical-align:30px}
+  .now{position:relative}.now>.tnow{-ms-flex:1 1 100%;flex:1 1 100%;min-width:0}.now>.orb{position:absolute;right:0;top:4px;width:38%;height:84px;min-height:0} /* beside the temperature; it shows the weather, so the small icon is not needed */
+  .cond .ico{display:none}.now>.hl{-ms-flex-order:0;order:0}
+  .word{white-space:nowrap}
+  .now>div{margin-right:0}
+  .now>.hl{margin:18px 0 0;-ms-flex:1 1 100%;flex:1 1 100%;padding:12px 12px 12px 4px}.ex{-ms-flex:1 1 0px;flex:1 1 0;min-width:0;margin-left:8px;padding-left:10px}
+  .hl table{width:100%!important}.hl th,.hl td{padding-left:8px}
+  .cond{font-size:18px}
+  /* One day per line: name, picture, temperatures, details */
+  .day{position:relative;-ms-flex:1 1 100%;flex:1 1 100%;text-align:left;margin-bottom:8px;padding:9px 12px 9px 66px;min-height:62px}
+  .day svg{position:absolute;left:10px;top:9px;width:46px;height:46px;margin:0}.day .nm{float:left}.day .tt{text-align:right;margin:0;font-size:18px}
+  .day .ds{clear:both;font-size:15px;line-height:22px}.day .ds div{display:inline;margin:0}.day .ds div+span{white-space:nowrap}
+  .two>div{-ms-flex:1 1 100%;flex:1 1 100%}
+  /* The forecast comes before the readings; its space is kept while it loads */
+  .home{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column}
+  .home .first{-ms-flex-order:-1;order:-1;padding-top:20px}.home .sec{padding-top:14px}.home .first+.sec{padding-top:0}
+  .fcw{min-height:890px}
+  /* Upright headings and tighter columns, so every column fits on a phone */
+  .fit{font-size:15px}
+  .fit th,.fit td{padding-right:7px}.fit th:last-child,.fit td:last-child{padding-right:0}
+  .fit thead span{display:inline-block;-ms-writing-mode:tb-rl;writing-mode:vertical-rl;-webkit-transform:rotate(180deg);transform:rotate(180deg);white-space:nowrap}
+  .fit thead br,.fit .mo{display:none}
+  .fit thead th:first-child span{-ms-writing-mode:lr-tb;writing-mode:horizontal-tb;-webkit-transform:none;transform:none}
+  .fit .lnk{padding:4px 12px 4px 0}
+}
+@media (max-width:420px){.live button{display:block;margin:4px 0 0}} /* always on its own line, so nothing moves when the time arrives */
+@media (max-width:380px){.now>.hl{padding-left:0;padding-right:8px}.ex{margin-left:4px;padding-left:8px}.hl th,.hl td{padding-left:4px}.hl td b{font-size:19px}}
+@media (max-width:350px){.brand{-ms-flex:1 1 0px;flex:1 1 0px;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:17px}.menu{padding:8px 12px}.langs a{padding-right:6px;margin-right:2px}.langs span{margin-left:5px}.hl tbody th{white-space:normal}.hl td b{font-size:18px}.now .th{margin-left:-11px}}
+@media (max-width:380px){.fit{font-size:14px}.fit th,.fit td{padding-right:5px}}
+@media (prefers-reduced-motion:reduce){.nav,.shade{transition:none!important}.nav li.open ul{-webkit-animation:none;animation:none}}
+@media print{.live button,.bar .nav,.shade,.langs,.menu,.foot,.town,.tabs{display:none}.sky,.bar{background:none!important;color:#000}.sky *{color:#000}}

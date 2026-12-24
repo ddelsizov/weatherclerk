@@ -1,0 +1,29 @@
+# Hidden files (for example .DS_Store from a Mac) are nobody's business.
+# /.well-known/ stays open: certificates need it.
+<IfModule mod_alias.c>
+RedirectMatch 404 "/\.(?!well-known/)"
+</IfModule>
+
+# Text files travel compressed. Some hosts have a switch for "mod_deflate" in their control panel;
+# until it is on, these lines do nothing. The PHP pages compress themselves.
+<IfModule mod_deflate.c>
+<IfModule mod_filter.c>
+AddOutputFilterByType DEFLATE text/css text/plain text/javascript application/javascript application/x-javascript image/svg+xml
+</IfModule>
+</IfModule>
+
+# How long browsers keep a file. Scripts and styles carry their date in the address (?v=...), so a new version is fetched at once.
+# A changed picture needs a new name.
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType text/javascript "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType application/x-javascript "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType font/woff "access plus 1 year"
+ExpiresByType application/font-woff "access plus 1 year"
+ExpiresByType image/jpeg "access plus 1 month"
+ExpiresByType image/png "access plus 1 month"
+ExpiresByType image/x-icon "access plus 1 month"
+</IfModule>
