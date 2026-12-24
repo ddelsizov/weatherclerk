@@ -112,6 +112,8 @@ LANG.ro = {
 "Istanbul": "Istanbul",
 "Athens": "Atena",
 "Belgrade": "Belgrad",
+"İzmir": "Izmir",
+"Tirana": "Tirana",
 "h ago": "ore în urmă",
 "days ago": "zile în urmă",
 "Usually not felt": "De obicei nu se simte",

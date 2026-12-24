@@ -74,7 +74,7 @@ else $try('Forecast', function () use ($C, $f) { $give = require $f; $r = $give(
 if ($C['warnings']['service'] === '') $say(0, 'No official warnings', "In Europe and the USA they can be switched on under 'warnings'.");
 elseif (!is_file($f = __DIR__ . '/services/' . basename($C['warnings']['service']) . '.php')) $say(-1, 'There is no warnings service "' . $C['warnings']['service'] . '"');
 else {
-  $W = require $f; $try('Warnings from ' . $W['name'], function () use ($C, $W) { $r = $W['get']($C, default_lang($C)); $n = count($r['alerts']); return $n ? "$n for your area now" : 'none for your area now'; }, 'Is the name of the country right? It is the English name, with - for spaces, such as united-kingdom.');
+  $W = require $f; $try('Warnings from ' . $W['name'], function () use ($C, $W) { $r = $W['get']($C, default_lang($C)); $n = count(alerts_now($r['alerts'], $C['warnings']['level'])); return $n ? "$n for your area now" : 'none for your area now'; }, 'Is the name of the country right? It is the English name, with - for spaces, such as united-kingdom.');
   if ($C['warnings']['service'] === 'meteoalarm' && !$C['warnings']['areas']) $say(-1, "No areas are chosen, so warnings are never shown", "Enter the codes of your area under 'warnings' / 'areas'. The areas with a warning at this moment are listed below; look again on a day with warnings in your area.");
   if ($C['warnings']['service'] === 'meteoalarm') try {
     $codes = array(); $j = meteoalarm_feed($C);

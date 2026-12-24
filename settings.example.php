@@ -84,7 +84,8 @@ return array(
 'menu_links' => array(),
 /* Other sites that show your station, for the bottom of the page: name, address, picture (32 x 32, may be left out) */
 'station_links' => array(),
-/* The page "Links": groups with a name and lines of  name, address, what it is */
+/* The page "Links": groups with a name and lines of  name, address, what it is.
+   Each of them, the address too, can be one per language:  array('en' => 'https://example.com/en/', 'bg' => 'https://example.com/')  */
 'links' => array(
   array('Weather Education', array(
     array('International Cloud Atlas', 'https://cloudatlas.wmo.int/en/home.html', 'All types of clouds, by the World Meteorological Organization'),

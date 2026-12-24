@@ -115,6 +115,8 @@ LANG.bg = {
 "Istanbul": "Истанбул",
 "Athens": "Атина",
 "Belgrade": "Белград",
+"İzmir": "Измир",
+"Tirana": "Тирана",
 "h ago": "ч. назад",
 "days ago": "дни назад",
 "Usually not felt": "Обикновено не се усеща",

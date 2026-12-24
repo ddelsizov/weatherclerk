@@ -270,6 +270,11 @@ function station_has($C, $fresh = false) {
   if (is_dir($C['cache']) && is_writable($C['cache'])) file_put_contents($f, json_encode($o), LOCK_EX);
   return $o;
 }
+/* The warnings that are shown: from the chosen level, not over yet, and starting within two days. The services also send green ones, "nothing to warn about". */
+function alerts_now($all, $level) {
+  $o = array(); foreach ($all as $a) if ($a['level'] >= $level && $a['to'] > time() && $a['from'] < time() + 86400 * 2) $o[] = $a;
+  return $o;
+}
 function report_months($C) { // '202612', newest first
   $o = array(); $dir = data_dir($C);
   foreach (glob("$dir/*.htm") ?: array() as $f)

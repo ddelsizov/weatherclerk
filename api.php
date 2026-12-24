@@ -132,8 +132,7 @@ if ($q === 'forecast') {
 if ($q === 'alerts') {
   if (!in_array($C['warnings']['service'], array('meteoalarm', 'nws'), true)) out(array('error' => 'no warnings'), 404);
   $service = require __DIR__ . '/services/' . $C['warnings']['service'] . '.php';
-  $d = $service['get']($C, $lang); $res = array();
-  foreach ($d['alerts'] as $a) if ($a['level'] >= $C['warnings']['level'] && $a['to'] > time() && $a['from'] < time() + 86400 * 2) $res[] = $a;
+  $d = $service['get']($C, $lang); $res = alerts_now($d['alerts'], $C['warnings']['level']);
   usort($res, function ($a, $b) { return $b['level'] - $a['level'] ?: $a['from'] - $b['from']; });
   out(array('time' => $d['time'], 'stale' => $d['time'] < time() - 3600, 'alerts' => $res)); // stale: the service has not answered for an hour, so newer warnings may be missing
 }
