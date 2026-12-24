@@ -302,6 +302,7 @@ code{font:.88em Menlo,Consolas,"DejaVu Sans Mono",monospace;background:#e9eff4;b
 .foot .fh{font-weight:600;font-size:16px;color:#fff;margin:0 0 8px}
 .foot li a{display:inline-block;padding:6px 0}
 .tile{width:32px;height:32px;border-radius:7px;vertical-align:middle;margin-right:11px}.wt{background:#fff;padding:3px}
+.let{display:inline-block;background:#fff;color:#14263a;font-size:18px;font-weight:600;line-height:32px;text-align:center} /* a site without a picture: its first letter */
 .foot select{width:100%;max-width:200px;background-color:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);border-radius:12px;color:#fff}.foot option{background:#fff;color:#14263a}
 .fb{display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;-ms-flex-align:center;align-items:center;border-top:1px solid rgba(255,255,255,.18);padding-top:10px}
 .fb>*{margin:0 26px 0 0;padding:6px 0}.fb img{display:block}.fb>.totop{margin:0 0 0 auto}

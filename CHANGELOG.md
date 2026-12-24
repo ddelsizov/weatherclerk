@@ -4,6 +4,7 @@
 
 - `check.php` counts only the warnings that are really shown, without the green and expired ones.
 - The addresses on the page "Links" can be different for each language.
+- A site without a picture under "The station on other sites" gets its first letter on a proper tile.
 - Izmir and Tirana have their local names on the earthquake map.
 
 ## 0.9.0, 24 December 2026
