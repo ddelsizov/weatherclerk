@@ -350,8 +350,8 @@ LANG.bg = {
 "Distance of the last strike": "Разстояние до последната мълния",
 "The station measures how far away a strike is, but not in which direction, so its strikes cannot be put on a map.": "Станцията измерва колко далеч е мълнията, но не и в каква посока, затова нейните мълнии не могат да се покажат на карта.",
 "Last hour": "През последния час",
-"About this station": "За метеорологичната станция",
-"About this website": "За този уебсайт",
+"About this station": "Станцията",
+"About this website": "Уебсайтът",
 "Last two hours": "Последните два часа",
 "min ago": "мин. назад",
 "rain days": "дни с дъжд",
@@ -598,7 +598,7 @@ LANG.bg = {
 "Website": "Уебсайт",
 "This website shows the weather in {place}, measured by a private weather station.": "Този уебсайт показва времето в {place}, измерено от частна метеостанция.",
 "The live readings are renewed every %s seconds without reloading the page.": "Данните на живо се обновяват на всеки %s секунди, без да се презарежда страницата.",
-"It is made with Weatherclerk, a free website for weather stations.": "Направен е с Weatherclerk – безплатен уебсайт за метеостанции.",
-"Weatherclerk builds on the work of the authors of the older templates for Weather-Display:": "Weatherclerk стъпва на работата на авторите на по-старите шаблони за Weather-Display:",
+"It is made with Weatherclerk, a free website for weather stations.": "Направен е с Weatherclerk – безплатен проект с отворен код за метеостанции.",
+"Weatherclerk builds on the work of the authors of the older templates for Weather-Display:": "Той стъпва на работата на авторите на по-старите шаблони за Weather-Display:",
 "d_home": "Времето на живо, прогноза и климатични данни от лична метеостанция в {place}."
 };

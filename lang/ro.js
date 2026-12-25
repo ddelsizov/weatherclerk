@@ -347,8 +347,8 @@ LANG.ro = {
 "Distance of the last strike": "Distanța până la ultimul fulger",
 "The station measures how far away a strike is, but not in which direction, so its strikes cannot be put on a map.": "Stația măsoară cât de departe este un fulger, dar nu și în ce direcție, așa că fulgerele ei nu pot fi puse pe hartă.",
 "Last hour": "În ultima oră",
-"About this station": "Despre stație",
-"About this website": "Despre site",
+"About this station": "Stația",
+"About this website": "Site-ul",
 "Last two hours": "Ultimele două ore",
 "min ago": "min în urmă",
 "rain days": "zile cu ploaie",
@@ -595,7 +595,7 @@ LANG.ro = {
 "Website": "Site",
 "This website shows the weather in {place}, measured by a private weather station.": "Acest site arată vremea în {place}, măsurată de o stație meteo privată.",
 "The live readings are renewed every %s seconds without reloading the page.": "Datele în direct se reînnoiesc la fiecare %s secunde, fără reîncărcarea paginii.",
-"It is made with Weatherclerk, a free website for weather stations.": "Este făcut cu Weatherclerk, un site gratuit pentru stații meteo.",
-"Weatherclerk builds on the work of the authors of the older templates for Weather-Display:": "Weatherclerk continuă munca autorilor șabloanelor mai vechi pentru Weather-Display:",
+"It is made with Weatherclerk, a free website for weather stations.": "Este făcut cu Weatherclerk, un proiect gratuit cu sursă deschisă pentru stații meteo.",
+"Weatherclerk builds on the work of the authors of the older templates for Weather-Display:": "El continuă munca autorilor șabloanelor mai vechi pentru Weather-Display:",
 "d_home": "Vremea în timp real, prognoză și date climatice de la o stație meteo personală din {place}."
 };

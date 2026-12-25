@@ -348,8 +348,8 @@ LANG.el = {
 "Distance of the last strike": "Απόσταση του τελευταίου κεραυνού",
 "The station measures how far away a strike is, but not in which direction, so its strikes cannot be put on a map.": "Ο σταθμός μετρά πόσο μακριά είναι ένας κεραυνός, αλλά όχι σε ποια κατεύθυνση, γι’ αυτό οι κεραυνοί του δεν μπορούν να εμφανιστούν σε χάρτη.",
 "Last hour": "Την τελευταία ώρα",
-"About this station": "Σχετικά με τον σταθμό",
-"About this website": "Σχετικά με τον ιστότοπο",
+"About this station": "Μετεωρολογικός σταθμός",
+"About this website": "Ο ιστότοπος",
 "Last two hours": "Τελευταίες δύο ώρες",
 "min ago": "λεπτά πριν",
 "rain days": "ημέρες βροχής",
@@ -596,7 +596,7 @@ LANG.el = {
 "Website": "Ιστότοπος",
 "This website shows the weather in {place}, measured by a private weather station.": "Αυτός ο ιστότοπος δείχνει τον καιρό ({place}), όπως τον μετρά ένας ιδιωτικός μετεωρολογικός σταθμός.",
 "The live readings are renewed every %s seconds without reloading the page.": "Οι ζωντανές μετρήσεις ανανεώνονται κάθε %s δευτερόλεπτα χωρίς να ξαναφορτώνει η σελίδα.",
-"It is made with Weatherclerk, a free website for weather stations.": "Είναι φτιαγμένος με το Weatherclerk, έναν δωρεάν ιστότοπο για μετεωρολογικούς σταθμούς.",
-"Weatherclerk builds on the work of the authors of the older templates for Weather-Display:": "Το Weatherclerk βασίζεται στη δουλειά των δημιουργών των παλαιότερων προτύπων για το Weather-Display:",
+"It is made with Weatherclerk, a free website for weather stations.": "Είναι φτιαγμένος με το Weatherclerk, ένα δωρεάν έργο ανοιχτού κώδικα για μετεωρολογικούς σταθμούς.",
+"Weatherclerk builds on the work of the authors of the older templates for Weather-Display:": "Βασίζεται στη δουλειά των δημιουργών των παλαιότερων προτύπων για το Weather-Display:",
 "d_home": "Ζωντανός καιρός, πρόγνωση και κλιματικά στοιχεία από ιδιωτικό μετεωρολογικό σταθμό ({place})."
 };
