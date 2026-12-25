@@ -101,6 +101,24 @@ function units_of($set) { // the setting 'units' as kind => unit, without mistak
   foreach (units() as $k => $all) if (!empty($set[$k]) && is_string($set[$k]) && isset($all[$set[$k]])) $o[$k] = $set[$k];
   return $o;
 }
+/* The station's words for the sky, as texts of the language files. The explanations are at SKY and skyWords() in js/core.js; keep them in step. */
+function sky_table() {
+  return array(array('^(stopped|recent|past)\b.*snow', 'Stopped snowing'), array('^(stopped|recent|past)\b', 'Stopped raining'), array('hail', 'Hail'), array('thunder ?storm|lightning|t-?storm|thunder.+', 'Thunderstorm'), array('freezing (rain|drizzle)', 'Freezing rain'), array('sleet|ice pellets|\b(rain|drizzle)\b.*snow|snow.*\b(rain|drizzle)\b', 'Sleet'), array('light.*snow|flurr', 'Light snow'), array('moderate.*snow', 'Moderate snow'), array('heavy.*snow|blizzard', 'Heavy snow'), array('snow', 'Snowfall'), array('light.*drizzle', 'Light drizzle'), array('moderate.*drizzle', 'Moderate drizzle'), array('heavy.*drizzle', 'Heavy drizzle'), array('drizzle', 'Drizzle'), array('very heavy.*(rain|shower)', 'Very heavy rain'), array('heavy.*(rain|shower)', 'Heavy rain'), array('moderate.*(rain|shower)', 'Moderate rain'), array('light.*(rain|shower)', 'Light rain'), array('\brain', 'Raining'), array('shower', 'Showers'), array('fog', 'Fog'), array('mist', 'Mist'), array('haz[ey]|smok[ey]', 'Haze'), array('^few clouds', 'A few clouds'), array('broken', 'Mostly cloudy'), array('^clear sky|^fine$', 'Clear skies'), array('^wind', 'Windy'));
+}
+function wet_bulb($t, $h) { $h = $h > 0 ? $h : 90; return $t * atan(0.151977 * sqrt($h + 8.313659)) + atan($t + $h) - atan($h - 1.676331) + 0.00391838 * pow($h, 1.5) * atan(0.023101 * $h) - 4.686035; }
+function sky_words($sent, $t, $hum, $rate) {
+  $t = (float)$t; $k = (float)$rate * 60; $wet = $k > 0 && $t >= 0.5 ? ($k < 2.5 ? 'Light rain' : ($k < 10 ? 'Moderate rain' : 'Heavy rain')) : ''; $o = array();
+  foreach (explode('/', str_replace(array('_', ' -', '\\'), array(' ', '', '/'), strtolower($sent))) as $c) {
+    if (($c = trim($c)) === '') continue;
+    $w = ucfirst($c); foreach (sky_table() as $x) if (preg_match("/$x[0]/", $c)) { $w = $x[1]; break; }
+    if (preg_match('/snow$|^Snowfall/', $w) && wet_bulb($t, (float)$hum) >= 0.5) $w = 'Sleet';
+    if ($wet && ($w === 'Stopped raining' || $w === 'Dry')) continue;
+    if ($w === 'Stopped snowing' || preg_match('/rain$|^Raining|rizzle$|^Showers|^Hail|^Thunder|^Sleet|snow$|^Snowfall/', $w)) $wet = '';
+    if (!in_array($w, $o, true)) $o[] = $w;
+  }
+  if ($wet) $o[] = $wet;
+  return $o;
+}
 function beaufort($ms) { $b = 0; foreach (array(1, 4, 7, 11, 17, 22, 28, 34, 41, 48, 56, 64) as $kn) if ($ms * 1.9438445 >= $kn - 0.001) $b++; return $b; }
 function convert($kind, $x, $unit) { if ($unit === 'Bft') return beaufort($x); $u = units(); $u = $u[$kind][$unit]; return $x * $u[1] + $u[3]; }
 function fixed($x, $d) { return is_numeric($x) ? preg_replace('/^-(?=0(\.0+)?$)/', '', number_format((float)$x, $d, '.', '')) : '–'; }

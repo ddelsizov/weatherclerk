@@ -63,7 +63,43 @@ function minutes(s) {
 function step(span) { var s = Math.pow(10, Math.floor(Math.log(span / 4) / Math.LN10)), f = span / 4 / s; return s * (f > 5 ? 10 : f > 2 ? 5 : f > 1 ? 2 : 1); }
 function places(st) { return Math.max(0, -Math.floor(Math.log(st) / Math.LN10 + 1e-9)); }
 
+/* ---------- the station's words for the sky, and the picture that goes with them ---------- */
+/* Weather-Display writes "Night_time/Snow_fall/Scattered_clouds_", in many wordings. The first line here that fits gives the text
+   that the language files know. Keep in step with sky_table() and sky_words() in lib.php; tests/units.js compares them. */
+var SKY = [[/^(stopped|recent|past)\b.*snow/, 'Stopped snowing'], [/^(stopped|recent|past)\b/, 'Stopped raining'], [/hail/, 'Hail'], [/thunder ?storm|lightning|t-?storm|thunder.+/, 'Thunderstorm'], [/freezing (rain|drizzle)/, 'Freezing rain'], [/sleet|ice pellets|\b(rain|drizzle)\b.*snow|snow.*\b(rain|drizzle)\b/, 'Sleet'], [/light.*snow|flurr/, 'Light snow'], [/moderate.*snow/, 'Moderate snow'], [/heavy.*snow|blizzard/, 'Heavy snow'], [/snow/, 'Snowfall'], [/light.*drizzle/, 'Light drizzle'], [/moderate.*drizzle/, 'Moderate drizzle'], [/heavy.*drizzle/, 'Heavy drizzle'], [/drizzle/, 'Drizzle'], [/very heavy.*(rain|shower)/, 'Very heavy rain'], [/heavy.*(rain|shower)/, 'Heavy rain'], [/moderate.*(rain|shower)/, 'Moderate rain'], [/light.*(rain|shower)/, 'Light rain'], [/\brain/, 'Raining'], [/shower/, 'Showers'], [/fog/, 'Fog'], [/mist/, 'Mist'], [/haz[ey]|smok[ey]/, 'Haze'], [/^few clouds/, 'A few clouds'], [/broken/, 'Mostly cloudy'], [/^clear sky|^fine$/, 'Clear skies'], [/^wind/, 'Windy']];
+/* The temperature of a wet thermometer (Stull, 2011). It decides whether snow melts on its way down: dry air keeps it frozen even at 3 °C. */
+function wetBulb(t, hum) { var h = hum > 0 ? hum : 90; return t * Math.atan(0.151977 * Math.sqrt(h + 8.313659)) + Math.atan(t + h) - Math.atan(h - 1.676331) + 0.00391838 * Math.pow(h, 1.5) * Math.atan(0.023101 * h) - 4.686035; }
+/* sent: the station's words; t in °C, hum in %, rate in mm a minute. The words often lag behind ("Stopped raining" while the gauge still counts),
+   so measured rain comes first, except after snow and below 0.5 °C: then the gauge only melts what lies in it. */
+function skyWords(sent, t, hum, rate) {
+  var p = String(sent).toLowerCase().replace(/_/g, ' ').replace(/ -/g, '').split(/[\/\\]/), k = rate * 60, wet = !(k > 0) || !(t >= 0.5) ? '' : k < 2.5 ? 'Light rain' : k < 10 ? 'Moderate rain' : 'Heavy rain', o = [], i, j, c;
+  for (i = 0; i < p.length; i++) {
+    c = p[i].replace(/^\s+|\s+$/g, ''); if (!c) continue;
+    for (j = 0; j < SKY.length && !SKY[j][0].test(c); j++) {}
+    c = j < SKY.length ? SKY[j][1] : c.charAt(0).toUpperCase() + c.slice(1);
+    if (/snow$|^Snowfall/.test(c) && wetBulb(t, hum) >= 0.5) c = 'Sleet';
+    if (wet && /^(Stopped raining|Dry)$/.test(c)) continue;
+    if (FALLS.test(c) || c === 'Stopped snowing') wet = '';
+    if (o.indexOf(c) < 0) o.push(c);
+  }
+  if (wet) o.push(wet);
+  return o;
+}
+var FALLS = /rain$|^Raining|rizzle$|^Showers|^Hail|^Thunder|^Sleet|snow$|^Snowfall/;
+/* Icon codes: S sun, M moon, C small cloud, K big cloud; r rain, R heavy rain, s snow, x sleet, t thunder, f fog, w wind.
+   The station's picture number often says something else than its words (sun and "Overcast", rain and "Snow fall"): then the words count. */
+var WD = ['S', 'M', 'SC', 'SC', 'MC', 'SC', 'f', 'Sf', 'KR', 'SC', 'f', 'Mf', 'KR', 'K', 'Kr', 'MCr', 'Ks', 'Kt', 'K', 'SC', 'Kr', 'Kr', 'SCr', 'Kx', 'Kx', 'Ks', 'Ks', 'Ks', 'S', 'SCt', 'SCt', 'Kt', 'Kw', 'w', 'SC', 'Krw'];
+function skyCode(icon, words) {
+  var c = WD[icon] || 'K', w = words.join('|'), f = /Sleet/.test(w) ? 'x' : /Snowfall|(Light|Moderate|Heavy) snow/.test(w) ? 's' : /eavy rain/.test(w) ? 'R' : /(Light|Moderate|Freezing) rain|Raining|rizzle|Showers|Hail/.test(w) ? 'r' : '';
+  if (/cloudy|overcast/i.test(w) && !/partly|clear patches|few|scattered/i.test(w)) c = c === 'w' ? 'Kw' : c.replace(/^[SM]C?/, 'K');
+  else if (/^[SM]$/.test(c) && /cloud/i.test(w)) c += 'C';
+  if (f) c = (/^[SM]$/.test(c) ? c + 'C' : c).replace(/[Rrsx]/g, '') + f;
+  else if (/Stopped|Dry/.test(w)) c = c.replace(/[Rrsx]/g, '');
+  return c;
+}
+
 return {
+  skyWords: skyWords, skyCode: skyCode,
   UNITS: UNITS, SETS: SETS,
   setup: function (c) { if (c.units) use = c.units; if (c.zone) zone = c.zone; if (c.clock) twelve = +c.clock === 12; },
   units: function () { return use; }, value: value, change: change, label: label, decimals: decimals, fixed: fixed, show: show, read: read, beaufort: beaufort,

@@ -117,14 +117,7 @@ function first_view($C, $has, $menu, $page, $lang, $data) {
   else {
     $s .= '<div class="sky"><div class="wrap"><h1 class="vh" tabindex="-1">' . $e(place_name($C, $lang)) . '</h1><div class="row now"><div class="tnow">';
     if ($r) {
-      $words = array();
-      $mm = $r[10] * 60; $wet = $mm > 0 && $r[4] >= 0.5 ? ($mm < 2.5 ? 'Light rain' : ($mm < 10 ? 'Moderate rain' : 'Heavy rain')) : ''; // as condition() in js/app.js
-      foreach (explode('/', str_replace(array('_', ' -', '\\'), array(' ', '', ', '), $r[49])) as $w) if (($w = strtolower(trim($w))) !== '' && !($wet && preg_match('/^(stopped raining|dry)$/', $w))) {
-        if (preg_match('/rain|drizzle|shower|snow|sleet|hail|thunder/', $w)) $wet = '';
-        $words[$t(ucfirst($w))] = 1;
-      }
-      if ($wet) $words[$t($wet)] = 1;
-      $words = array_keys($words);
+      $words = array_values(array_unique(array_map($t, sky_words($r[49], $r[4], $r[5], $r[10]))));
       if (function_exists('mb_strtolower')) for ($k = 1; $k < count($words); $k++) $words[$k] = mb_strtolower(mb_substr($words[$k], 0, 1, 'UTF-8'), 'UTF-8') . mb_substr($words[$k], 1, null, 'UTF-8');
       $feels = $r[4] <= 16 ? $r[44] : ($r[4] >= 27 ? $r[45] : $r[4]); $unit = units()['temperature'][$U['temperature']][0];
       $s .= '<div><span class="big">' . fixed(convert('temperature', (float)$r[4], $U['temperature']), 1) . "<sup>$unit</sup></span></div><div class=\"cond\">" . implode(', ', $words) . '</div><div class="cond">' . $t('Feels like') . ' ' . show('temperature', $feels, $U, 0) . "</div>$live";

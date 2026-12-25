@@ -12,7 +12,7 @@ The "Clerk of the Weather" is an old English joke: the official who is said to d
 
 ### The header is the sky over your station
 
-The sun and moon stand where they really are, dawn and dusk have their colours, and clouds, rain, snow, fog and thunder follow your station's readings. Drawn hills lie below, or your own photo.
+The sun and moon stand where they really are, dawn and dusk have their colours, and clouds, rain, sleet, snow, fog and thunder follow your station's readings. Drawn hills lie below, or your own photo.
 
 ![Six skies: a clear morning, a few clouds, sunset, rain, snow and a full moon](docs/skies.webp)
 

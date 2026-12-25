@@ -150,8 +150,7 @@ function applyTheme() {
 }
 
 /* ---------- pictures ---------- */
-/* Icon codes: S sun, M moon, C small cloud, K big cloud; r rain, R heavy rain, s snow, x sleet, t thunder, f fog, w wind */
-var WD = ['S', 'M', 'SC', 'SC', 'MC', 'SC', 'f', 'Sf', 'KR', 'SC', 'f', 'Mf', 'KR', 'K', 'Kr', 'MCr', 'Ks', 'Kt', 'K', 'SC', 'Kr', 'Kr', 'SCr', 'Kx', 'Kx', 'Ks', 'Ks', 'Ks', 'S', 'SCt', 'SCt', 'Kt', 'Kw', 'w', 'SC', 'Krw'];
+/* The forecast's icon numbers as icon codes. The codes, and those of the station's own numbers, are explained at WD in js/core.js */
 var WC = ['Kw', 'Kw', 'Kw', 'Kt', 'Kt', 'Kx', 'Kx', 'Kx', 'Kx', 'Kr', 'Kx', 'Kr', 'Kr', 'Ks', 'Ks', 'Ks', 'Ks', 'Kx', 'Kx', 'f', 'f', 'f', 'f', 'w', 'w', 'Ks', 'K', 'MC', 'SC', 'MC', 'SC', 'M', 'S', 'MC', 'SC', 'Kx', 'S', 'SCt', 'SCt', 'SCr', 'KR', 'SCs', 'Ks', 'Ks', 'K', 'MCr', 'MCs', 'MCt'];
 var SUN = '<g class="ic-s"><circle cx="0" cy="0" r="13" stroke="none"/><path d="M0-19v-7M0 19v7M-19 0h-7M19 0h7M-13.4-13.4l-5-5M13.4 13.4l5 5M-13.4 13.4l-5 5M13.4-13.4l5-5" stroke-width="4" stroke-linecap="round" fill="none"/></g>';
 var MOON = '<path class="ic-m" d="M6-19A20 20 0 1 0 19 8 16 16 0 0 1 6-19z"/>';
@@ -243,27 +242,11 @@ function uvWord(u) {
 }
 function tag(w) { return w ? '<span class="tag" style="background:' + w[1] + ';color:' + w[2] + '">' + T(w[0]) + '</span>' : ''; }
 function trendWord(x) { return Math.abs(x) <= 0.7 ? 'Steady' : x >= 2 ? 'Rising Rapidly' : x > 0 ? 'Rising Slowly' : x <= -2 ? 'Falling Rapidly' : 'Falling Slowly'; }
-/* The station's own words lag behind ("Stopped raining" while the gauge still counts), so measured rain comes first.
-   Below freezing the gauge only melts old snow. page.php says it the same way. */
-function rainWord(r) { var k = n(r, 10) * 60; return !(k > 0) || n(r, 4) < 0.5 ? '' : k < 2.5 ? 'Light rain' : k < 10 ? 'Moderate rain' : 'Heavy rain'; }
-/* The icon code for the header. The station's icon often shows the sun while its words say "Cloudy" or "Overcast": then the words count. */
-function skyCode(r) {
-  var c = WD[n(r, 48)] || 'K', w = String(r[49]);
-  if (/cloudy|overcast|broken/i.test(w) && !/partly|few|patches|scattered/i.test(w)) c = c === 'w' ? 'Kw' : c.replace(/^[SM]C?/, 'K');
-  else if (/^[SM]$/.test(c) && /cloud/i.test(w)) c += 'C';
-  return !rainWord(r) || /[Rrsxt]/.test(c) ? c : c + 'r';
-}
+function skyWords(r) { return Core.skyWords(r[49], n(r, 4), n(r, 5), n(r, 10)); }
+function skyCode(r) { return Core.skyCode(n(r, 48), skyWords(r)); }
 function condition(r) {
-  var wet = rainWord(r), p = String(r[49]).replace(/_/g, ' ').replace(/ -/g, '').replace(/\\/g, ', ').split('/'), o = [], i, c;
-  for (i = 0; i < p.length; i++) {
-    c = p[i].replace(/^\s+|\s+$/g, '').toLowerCase();
-    if (!c || (wet && /^(stopped raining|dry)$/.test(c))) continue;
-    if (/rain|drizzle|shower|snow|sleet|hail|thunder/.test(c)) wet = '';
-    c = t(c.charAt(0).toUpperCase() + c.slice(1));
-    if (o.indexOf(c) < 0) o.push(c);
-  }
-  if (wet) o.push(t(wet));
-  for (i = 1; i < o.length; i++) o[i] = o[i].charAt(0).toLowerCase() + o[i].slice(1);
+  var w = skyWords(r), o = [], i, c;
+  for (i = 0; i < w.length; i++) { c = t(w[i]); if (i) c = c.charAt(0).toLowerCase() + c.slice(1); if (o.indexOf(c) < 0) o.push(c); }
   return o.join(', ');
 }
 function moonPhase(age, pct) {
@@ -277,13 +260,13 @@ function n(a, i) { return a ? num(a[i]) : NaN; }
 function tg(k) { return tags && tags[k] !== undefined ? tags[k] : ''; }
 function u(x, d, unit) { return fx(x, d) + (isNaN(x) ? '' : ' <small>' + unit + '</small>'); } // for units that never change: W/m²
 /* What the header's sky shows (js/sky.js). To look at another moment, add for example &sky=1650-SCr to the address:
-   the time, then the icon code (see "Icon codes" above). */
+   the time, then the icon code (see WD in js/core.js). */
 function scene() {
   var r = raw, now = new Date().getTime(), at = r ? sent(r) : now, m = /^(\d\d)(\d\d)(?:-(\w+))?$/.exec(param('sky')), d;
   if (isNaN(at) || Math.abs(now - at) > 72e5) at = now; // old data: at least the time of day is right
   if (m) { d = Core.local(now); at = Core.utc(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), +m[1], +m[2]); }
-  var code = r ? skyCode(r) : 'S';
-  Sky.set({ time: at, at: HOME, code: m && m[3] || code, rate: m && m[3] ? 0 : n(r, 10) * 60, wind: ms(n(r, 1)) || 0, from: n(r, 3), white: n(extra, 697) > 0, paused: paused });
+  var code = m && m[3] || (r ? skyCode(r) : 'S');
+  Sky.set({ time: at, at: HOME, code: code, rate: !(m && m[3]) && /[Rrxt]/.test(code) ? n(r, 10) * 60 : 0, wind: ms(n(r, 1)) || 0, from: n(r, 3), white: n(extra, 697) > 0, paused: paused });
 }
 function sent(r) { return Core.utc(+r[141], +r[36], +r[35], +r[29], +r[30]); } // when the station wrote these readings, UTC ms
 /* Rising and setting of the sun and moon today, worked out once a day: s and m have rise and set (UTC ms, NaN if it does not happen), day0 is local midnight, next the sunrise of tomorrow */

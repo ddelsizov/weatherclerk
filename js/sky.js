@@ -1,6 +1,6 @@
 /* The live sky behind the page header. Plain ES5 and one <canvas>, no libraries; needs astro.js.
    Colours follow the real height of the sun over the station, the sun and moon stand where they are,
-   and clouds, rain, snow, fog and thunder follow the station's own conditions.
+   and clouds, rain, sleet, snow, fog and thunder follow the station's own conditions.
    Without canvas support the plain colour in style.css stays. */
 var Sky = (function () {
 'use strict';
@@ -44,7 +44,7 @@ function plan(s) {
   p.mid = mix(mix(pickRow(AIR, a, 2), pickRow(GREY, a, 2), g), black, wet);
   p.low = mix(mix(pickRow(AIR, a, p.am ? 4 : 3), pickRow(GREY, a, 3), g), black, wet);
   p.wind = clamp(s.wind || 0, 0, 25); p.way = (s.from > 180) === south ? 1 : -1; // we look towards the midday sun: a west wind comes from the right, south of the equator from the left
-  p.white = s.white || p.snow > 0;
+  p.wet = p.rain > 0 && p.snow > 0; p.white = s.white || (p.snow > 0 && !p.wet); // sleet: big wet flakes between the drops, which melt on the ground
   return p;
 }
 
@@ -249,8 +249,8 @@ function draw(t) {
     }
     c.stroke(); c.fillStyle = 'rgba(255,255,255,.62)'; c.beginPath();
     for (i = 0; i < layers.drops.length; i++) if (!(o = layers.drops[i])[3]) {
-      y = (o[1] * g.H + s * 38 * o[2]) % (g.H + 10) - 5; x = (o[0] * g.W + tilt * s * 45 * o[2] + 12 * Math.sin(s * o[2] + i)) % (g.W + 10); if (x < 0) x += g.W + 10;
-      h = 1.7 * o[2]; c.moveTo(x + h, y); c.arc(x, y, h, 0, 7);
+      y = (o[1] * g.H + s * (p.wet ? 85 : 38) * o[2]) % (g.H + 10) - 5; x = (o[0] * g.W + tilt * s * 45 * o[2] + 12 * Math.sin(s * o[2] + i)) % (g.W + 10); if (x < 0) x += g.W + 10;
+      h = (p.wet ? 2.3 : 1.7) * o[2]; c.moveTo(x + h, y); c.arc(x, y, h, 0, 7);
     }
     c.fill();
   }

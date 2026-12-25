@@ -3,6 +3,8 @@
 ## Not released yet
 
 - Weatherclerk has a home: https://weatherclerk.org. The README shows more of what it does.
+- Sleet is a condition of its own: when the station reports snow but the air is too warm for it to stay frozen, the words, the icon and the sky show rain and snow together.
+- The words, the icon and the sky in the header always say the same. Many more wordings of Weather-Display are understood and translated, for example "Snow fall" and "Stopped snowing".
 - `check.php` counts only the warnings that are really shown, without the green and expired ones.
 - The addresses on the page "Links" can be different for each language.
 - A site without a picture under "The station on other sites" gets its first letter on a proper tile.
