@@ -141,7 +141,7 @@ LANG.bg = {
 "Currently": "Сега",
 "Max": "Макс.",
 "Min": "Мин.",
-"Feels like": "Усещана температура",
+"Feels like": "Усеща се като",
 "24-hr difference": "Спрямо вчера по това време",
 "Today": "Днес",
 "Yesterday": "Вчера",
