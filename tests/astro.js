@@ -1,3 +1,4 @@
+/* Weatherclerk, https://weatherclerk.org, MIT License */
 // Sun, moon and eclipses against the results of Astronomy Engine (astro-reference.json, made with version 2.1.19, MIT licence).   node tests/astro.js
 var A = require('../js/astro.js'), R = require('./astro-reference.json'), bad = 0, worst = {}, from = Date.UTC(2026, 11, 23), i;
 function near(what, got, want, limit) { if (want === null) { if (!isNaN(got)) { bad++; console.log('WRONG', what, 'should not happen that day'); } return; } var d = Math.abs(got - want); worst[what] = Math.max(worst[what] || 0, d); if (!(d <= limit)) { bad++; console.log('WRONG', what, 'got', got, 'expected', want); } }

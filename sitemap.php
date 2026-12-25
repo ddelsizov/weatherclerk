@@ -1,4 +1,5 @@
 <?php
+// Weatherclerk, https://weatherclerk.org, MIT License
 // The list of pages for search engines. Add this line to the robots.txt at the top of your site, with your own address:
 //   Sitemap: https://example.com/sitemap.php
 require __DIR__ . '/lib.php'; require __DIR__ . '/page.php';

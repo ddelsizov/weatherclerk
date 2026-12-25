@@ -1,4 +1,5 @@
 <?php
+// Weatherclerk, https://weatherclerk.org, MIT License
 // The first view of a page, written by the server: search engines, link previews and slow phones get real text and links at once.
 // js/app.js then draws the full page in its place, so the outline here (bar, header, cards) follows the one in render() there.
 // This file only defines functions; opened on its own it prints nothing. It needs lib.php.

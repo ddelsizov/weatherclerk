@@ -151,4 +151,4 @@ Weatherclerk builds on the work of the authors of the older templates for Weathe
 
 Weatherclerk is not connected with Weather-Display or with any of the services it can show. Never base important decisions on a private weather station.
 
-[MIT License](LICENSE)
+Version 0.9.1, see [what changed](CHANGELOG.md). [MIT License](LICENSE)

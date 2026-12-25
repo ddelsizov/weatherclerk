@@ -1,4 +1,5 @@
 <?php
+// Weatherclerk, https://weatherclerk.org, MIT License
 /* Made-up weather stations, to try Weatherclerk without a station of your own and to test it. It writes the same files as Weather-Display:
      php dev/demo.php europe        clientraw.txt, clientrawextra.txt, testtags.php, graphs and 14 monthly reports into demo/europe
    The weather is worked out from the date alone, so a value never changes after it has been "measured".

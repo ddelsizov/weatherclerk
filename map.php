@@ -1,4 +1,5 @@
 <?php
+// Weatherclerk, https://weatherclerk.org, MIT License
 // The map behind the earthquakes: countries and cities around the station, distances and directions from it true to scale.
 // Only defines functions; api.php?q=map calls area_map() once and keeps the answer. The drawing is 360 x 360 with a circle of radius 160 in the middle.
 

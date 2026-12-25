@@ -1,3 +1,4 @@
+# Weatherclerk, https://weatherclerk.org, MIT License
 name: tests
 on: [push, pull_request]
 permissions:

@@ -1,4 +1,5 @@
 <?php
+// Weatherclerk, https://weatherclerk.org, MIT License
 // Shown by index.php as long as there is no settings.php.
 if (!defined('WEATHERCLERK')) { http_response_code(404); exit; }
 header('Content-Type: text/html; charset=utf-8'); header('Cache-Control: no-store');

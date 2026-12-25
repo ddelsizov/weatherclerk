@@ -1,3 +1,4 @@
+# Weatherclerk, https://weatherclerk.org, MIT License
 # Hidden files (for example .DS_Store from a Mac) are nobody's business.
 # /.well-known/ stays open: certificates need it.
 <IfModule mod_alias.c>

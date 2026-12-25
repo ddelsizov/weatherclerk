@@ -1,6 +1,7 @@
 <?php
+// Weatherclerk, https://weatherclerk.org, MIT License
 // Shared by every PHP file: settings, texts, units, dates and the station's files. It only defines functions; opened on its own it prints nothing.
-const WEATHERCLERK = '0.9.0';
+const WEATHERCLERK = '0.9.1';
 
 /* ---------- settings ---------- */
 /* settings.example.php holds every setting with its usual value; settings.php changes some of them. Lists are replaced, named groups are merged. */

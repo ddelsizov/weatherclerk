@@ -1,3 +1,4 @@
+/* Weatherclerk, https://weatherclerk.org, MIT License */
 /* Weatherclerk: units, local time and dates. Plain ES5, no page needed, so tests/core.js can run it in Node.
    Inside, everything is °C, m/s, hPa, mm (rain), cm (snow) and km; only show() and value() turn it into what the visitor sees. */
 var Core = (function () {

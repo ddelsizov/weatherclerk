@@ -1,3 +1,4 @@
+# Weatherclerk, https://weatherclerk.org, MIT License
 # Your own station: never part of the project
 /settings.php
 /custom/*

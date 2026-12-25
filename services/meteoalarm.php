@@ -1,4 +1,5 @@
 <?php
+// Weatherclerk, https://weatherclerk.org, MIT License
 // Official warnings in Europe, from the national weather services through EUMETNET Meteoalarm. check.php lists the codes of the areas.
 function meteoalarm_feed($C) {
   $country = preg_replace('/[^a-z-]/', '', strtolower($C['warnings']['country']));

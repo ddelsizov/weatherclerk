@@ -1,4 +1,5 @@
 <?php
+// Weatherclerk, https://weatherclerk.org, MIT License
 // Five-day forecast of The Weather Company, with the key that Weather Underground gives to owners of a station.
 return function ($C, $lang, $units) {
   $w = lang_words($lang); $S = $C['station'];

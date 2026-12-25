@@ -1,4 +1,5 @@
 <?php
+// Weatherclerk, https://weatherclerk.org, MIT License
 // Makes img/world.txt.gz, the outline of all countries and the larger cities, from Natural Earth (naturalearthdata.com, public domain):
 //   php dev/make-world.php ne_50m_admin_0_countries.geojson ne_50m_populated_places_simple.geojson
 // Lines:  C code            a country begins

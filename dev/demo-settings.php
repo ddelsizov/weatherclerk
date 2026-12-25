@@ -1,4 +1,5 @@
 <?php
+// Weatherclerk, https://weatherclerk.org, MIT License
 // Settings of the made-up stations in dev/demo.php. Which one: the environment WEATHERCLERK_DEMO, set by dev/router.php and the tests.
 require_once __DIR__ . '/demo.php';
 $name = getenv('WEATHERCLERK_DEMO') ?: 'europe'; $all = demo_stations(); $S = $all[$name];

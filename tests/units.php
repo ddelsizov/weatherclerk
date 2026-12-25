@@ -1,4 +1,5 @@
 <?php
+// Weatherclerk, https://weatherclerk.org, MIT License
 // Units, dates and times in PHP. Also prints what tests/units.js compares with the browser's side.   php tests/units.php
 require __DIR__ . '/../lib.php';
 $bad = 0; $n = 0;

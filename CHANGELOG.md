@@ -1,6 +1,6 @@
 # Changes
 
-## Not released yet
+## 0.9.1, 25 December 2026
 
 - Weatherclerk has a home: https://weatherclerk.org. Settings and data stay as they are.
 - The README shows more of what it does.

@@ -1,4 +1,5 @@
 <?php
+// Weatherclerk, https://weatherclerk.org, MIT License
 // A made-up forecast for the made-up stations in dev/demo.php. Not for a real website.
 return function ($C, $lang, $units) {
   $name = getenv('WEATHERCLERK_DEMO'); if (!$name) out(array('error' => 'only for the demo'), 404);

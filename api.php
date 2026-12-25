@@ -1,4 +1,5 @@
 <?php
+// Weatherclerk, https://weatherclerk.org, MIT License
 // Small JSON endpoint for the few things a browser cannot get by itself.
 //   ?q=station                    values that exist only in testtags.php, plus file times
 //   ?q=forecast&lang=bg&units=us  forecast (keeps the key private)

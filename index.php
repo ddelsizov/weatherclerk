@@ -1,4 +1,5 @@
 <?php
+// Weatherclerk, https://weatherclerk.org, MIT License
 // Every page of the site. Search engines, link previews and slow phones get the title, description, picture and main content from here (see page.php).
 // js/app.js then draws the full page and keeps it up to date.
 if (PHP_VERSION_ID < 70200) { header('Content-Type: text/plain; charset=utf-8'); exit('Weatherclerk needs PHP 7.2 or newer. This server runs PHP ' . PHP_VERSION . '. Most hosts let you choose the version in their control panel.'); }

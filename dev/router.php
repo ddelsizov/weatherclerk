@@ -1,4 +1,5 @@
 <?php
+// Weatherclerk, https://weatherclerk.org, MIT License
 /* Weatherclerk on your own computer, with made-up stations:
      php -S localhost:8080 dev/router.php       then open  http://localhost:8080/?demo=usa   (or europe, south, small, notags)
    ?warning=1 shows example warnings, ?warning=0 the real ones again. With your own settings.php:  ?demo=off */

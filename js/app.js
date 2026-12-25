@@ -1,3 +1,4 @@
+/* Weatherclerk, https://weatherclerk.org, MIT License */
 /* Weatherclerk: the pages. Plain ES5, no libraries, works from IE10 up.
    Data: clientraw.txt (live), clientrawextra.txt (24 h history and records), api.php (everything else).
    What this station has and how it wants to be shown comes from settings.php through CONFIG (see page_config() in page.php). */

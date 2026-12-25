@@ -1,3 +1,4 @@
+/* Weatherclerk, https://weatherclerk.org, MIT License */
 // The browser's units, times and time zones must agree with PHP (tests/units.php).   node tests/units.js
 var C = require('../js/core.js'), R = JSON.parse(require('child_process').execFileSync('php', [__dirname + '/units.php', '--json'])), bad = 0, n = 0;
 function same(what, got, want) { n++; if (JSON.stringify(got) !== JSON.stringify(want)) { bad++; console.log('WRONG', what, 'got', got, 'expected', want); } }

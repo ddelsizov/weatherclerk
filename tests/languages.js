@@ -1,3 +1,4 @@
+/* Weatherclerk, https://weatherclerk.org, MIT License */
 // Every language file: valid, complete, with the same placeholders.   node tests/languages.js        (--missing lists what each language still lacks)
 var fs = require('fs'), dir = __dirname + '/../lang/', window = {}, LANG = {}, bad = 0, all = {}, META = ['_name', '_short', '_flag'];
 function wrong(s) { bad++; console.log('WRONG ' + s); }

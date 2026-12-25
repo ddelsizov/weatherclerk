@@ -1,6 +1,6 @@
 # Languages
 
-Every file here is one language. To add one, for example German:
+Every file here is one language of [Weatherclerk](https://weatherclerk.org). To add one, for example German:
 
 1. Copy `ro.js` to `de.js`. (Not `en.js`: it only holds the English texts that differ from their short name.)
 2. Change `LANG.ro = {` to `LANG.de = {`, and the lines that begin with `_` as described below.

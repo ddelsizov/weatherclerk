@@ -1,3 +1,4 @@
+# Weatherclerk, https://weatherclerk.org, MIT License
 # Nobody needs these files from outside.
 <IfModule mod_authz_core.c>
 Require all denied

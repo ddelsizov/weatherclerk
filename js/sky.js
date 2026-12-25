@@ -1,3 +1,4 @@
+/* Weatherclerk, https://weatherclerk.org, MIT License */
 /* The live sky behind the page header. Plain ES5 and one <canvas>, no libraries; needs astro.js.
    Colours follow the real height of the sun over the station, the sun and moon stand where they are,
    and clouds, rain, sleet, snow, fog and thunder follow the station's own conditions.

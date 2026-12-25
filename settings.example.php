@@ -1,4 +1,5 @@
 <?php
+// Weatherclerk, https://weatherclerk.org, MIT License
 /* Weatherclerk settings.
    1. Copy this file to  settings.php  and change the copy. Updates never touch settings.php.
    2. Leave out what you do not need: anything missing in settings.php is taken from this file.

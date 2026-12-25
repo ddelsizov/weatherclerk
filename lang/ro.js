@@ -1,3 +1,4 @@
+/* Weatherclerk, https://weatherclerk.org, MIT License */
 /* Română. One text per line, left the English original (or a short name), right what visitors read. How it works: lang/README.md */
 window.LANG = window.LANG || {};
 LANG.ro = {

@@ -1,6 +1,6 @@
 # Services
 
-One small file per outside service. `api.php` includes the one named in the settings.
+One small file per outside service that [Weatherclerk](https://weatherclerk.org) can ask. `api.php` includes the one named in the settings.
 
 A **forecast** file returns a function `($C, $lang, $units)` that gives `array('time' => ..., 'items' => ...)`, with °C, mm and cm in the items (see `forecast_weather_com`).
 

@@ -1,3 +1,4 @@
+/* Weatherclerk, https://weatherclerk.org, MIT License */
 /* Weatherclerk: where the sun and moon are, when they rise and set, seasons, moon phases and eclipses, for any place. Plain ES5.
    After Jean Meeus, Astronomical Algorithms (chapters 25, 27 and 47, the larger terms). Times are UTC in ms; at: {lat, lon} in degrees.
    tests/astro.js compares it with the Astronomy Engine library. */

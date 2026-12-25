@@ -1,4 +1,5 @@
 <?php
+// Weatherclerk, https://weatherclerk.org, MIT License
 /* Tells the person who sets up the site what works and what is missing. It shows no keys. Switch it off with 'check' => false in settings.php.
    On a command line:  php check.php */
 if (PHP_VERSION_ID < 70200) exit('Weatherclerk needs PHP 7.2 or newer. This server runs PHP ' . PHP_VERSION . '. Most hosts let you choose the version in their control panel.');

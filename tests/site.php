@@ -1,4 +1,5 @@
 <?php
+// Weatherclerk, https://weatherclerk.org, MIT License
 // Opens every page of the made-up stations in every language, without a browser, and looks for errors.   php tests/site.php
 require __DIR__ . '/../dev/demo.php';
 $root = dirname(__DIR__); $port = 18000 + getmypid() % 2000; $bad = 0; $n = 0; $log = tempnam(sys_get_temp_dir(), 'weatherclerk');

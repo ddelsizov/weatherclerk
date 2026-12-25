@@ -1,4 +1,5 @@
 <?php
+// Weatherclerk, https://weatherclerk.org, MIT License
 // Official warnings of the National Weather Service of the USA, for the coordinates of the station.
 return array('name' => 'weather.gov', 'url' => 'https://www.weather.gov/alerts', 'get' => function ($C, $lang) {
   $S = $C['station'];
