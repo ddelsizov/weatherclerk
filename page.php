@@ -112,7 +112,7 @@ function first_view($C, $has, $menu, $page, $lang, $data) {
     $mon = explode(' ', $t('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec')); $mon = isset($mon[(int)$r[36] - 1]) ? $mon[(int)$r[36] - 1] : ''; $nb = "\u{a0}";
     $time = preg_replace('/^(\d+:\d\d)/', '$1:' . sprintf('%02d', $r[31]), clock_time(sprintf('%02d:%02d', $r[29], $r[30]), $C));
     $live = '<p class="live">' . ($page ? '<b>' . $q('temperature', $r[4]) . '</b> &nbsp;' : '') . $t('Updated') . ' ' . ($C['date_order'] === 'mdy' ? $mon . $nb . (int)$r[35] : (int)$r[35] . $nb . $mon) . ' ' . (int)$r[141] . " $time"
-      . ' <button type="button" style="visibility:hidden">' . $t('Pause') . '</button></p><p class="note"></p>'; // the button only keeps its place
+      . ($page ? ' <button type="button" style="visibility:hidden">' . $t('Pause') . '</button>' : '') . '</p><p class="note"></p>'; // the button only keeps its place; the front page has none
   }
   if ($page) $s .= '<div class="sky page"><div class="wrap"><div class="head"><h1 tabindex="-1">' . $own($titles[$page]) . "</h1>$live</div>";
   else {
