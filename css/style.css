@@ -93,7 +93,7 @@ h1:focus,main:focus{outline:0}
 .deg0{color:#b4b8fa}.deg1{color:#a4bcfc}.deg2{color:#92c0fc}.deg3{color:#90ccfa}.deg4{color:#90d6e9}.deg5{color:#88d8c8}.deg6{color:#98daab}.deg7{color:#bfdd92}.deg8{color:#ddd67e}.deg9{color:#f2c670}.deg10{color:#f8ad6c}.deg11{color:#f5ac96}.chg .deg{color:inherit}
 .hl tbody th{padding-left:0;text-align:left;white-space:nowrap}.sky .hl thead th{color:#fff}
 .live{font-size:16px;margin:6px 0 0;max-width:none}
-.live button{background:none;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:8px;padding:3px 10px;margin:2px 0 0 4px;font-size:14px}
+.live button{background:none;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:8px;padding:3px 10px;margin:2px 0 0 4px;font-size:14px}.live button[hidden]{display:none}
 .note{display:inline-block;margin:8px 0 0;background:#ffe045;color:#2b2400;padding:2px 10px;border-radius:8px;font-weight:600}
 .note:empty{display:none}
 .now .live{font-size:15px;margin-top:16px;color:#dbe4ee}.now .note{max-width:320px}

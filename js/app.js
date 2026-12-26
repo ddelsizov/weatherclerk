@@ -396,14 +396,16 @@ function notice() {
   return age > 15 ? t('The station has not sent new data since') + ' ' + V.when : '';
 }
 function liveWord() { return T(paused ? 'Resume' : bad > (raw ? 2 : 1) ? 'Try again' : 'Pause'); }
+function liveOff() { return page === 'home' && !paused && bad <= (raw ? 2 : 1); } // the front page has no Pause button, only Resume and Try again when they are needed
 function liveBox() {
   var e = $('.note'), b = $('[data-do=live]'), s = notice();
   if (!e) return;
   if (e.textContent !== s) { e.textContent = s; say(s); }
   if (b.innerHTML !== liveWord()) b.innerHTML = liveWord();
+  b.hidden = liveOff();
 }
 function liveHtml() {
-  return '<p class="live">' + (page === 'home' ? '' : '<b>' + v('tempB') + '</b> &nbsp;') + T('Updated') + ' ' + v('when') + ' <button type="button" data-do="live">' + liveWord() + '</button></p><p class="note">' + esc(notice()) + '</p>';
+  return '<p class="live">' + (page === 'home' ? '' : '<b>' + v('tempB') + '</b> &nbsp;') + T('Updated') + ' ' + v('when') + ' <button type="button" data-do="live"' + (liveOff() ? ' hidden' : '') + '>' + liveWord() + '</button></p><p class="note">' + esc(notice()) + '</p>';
 }
 
 /* ---------- charts ---------- */
