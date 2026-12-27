@@ -2,6 +2,7 @@
 
 ## Not released yet
 
+- "Mainly cloudy" from Weather-Display is understood and translated, as "Mostly cloudy" was.
 - The front page has no "Pause" button any more. "Resume" and "Try again" still appear there when the updates have stopped or the connection is lost. The other pages keep the button.
 
 ## 0.9.1, 25 December 2026
