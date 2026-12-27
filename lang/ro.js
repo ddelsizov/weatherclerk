@@ -513,7 +513,6 @@ LANG.ro = {
 "Hail": "Grindină",
 "Windy": "Vânt",
 "Cloudy": "Noros",
-"Pause": "Pauză",
 "Try again": "Încercați din nou",
 "Live readings could not be loaded.": "Datele în timp real nu au putut fi încărcate.",
 "No connection. Showing readings from": "Fără conexiune. Sunt afișate date din",

@@ -516,7 +516,6 @@ LANG.bg = {
 "Hail": "Градушка",
 "Windy": "Ветровито",
 "Cloudy": "Облачно",
-"Pause": "Пауза",
 "Try again": "Опитайте отново",
 "Live readings could not be loaded.": "Данните на живо не можаха да се заредят.",
 "No connection. Showing readings from": "Няма връзка. Показани са данни от",

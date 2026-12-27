@@ -514,7 +514,6 @@ LANG.el = {
 "Hail": "Χαλάζι",
 "Windy": "Ανεμώδης καιρός",
 "Cloudy": "Συννεφιά",
-"Pause": "Παύση",
 "Try again": "Δοκιμάστε ξανά",
 "Live readings could not be loaded.": "Δεν ήταν δυνατή η φόρτωση των τρεχουσών μετρήσεων.",
 "No connection. Showing readings from": "Χωρίς σύνδεση. Εμφανίζονται μετρήσεις από",

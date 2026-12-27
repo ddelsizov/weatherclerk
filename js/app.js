@@ -407,17 +407,16 @@ function notice() {
   var age = (new Date().getTime() - sent(raw)) / 6e4;
   return age > 15 ? t('The station has not sent new data since') + ' ' + V.when : '';
 }
-function liveWord() { return T(paused ? 'Resume' : bad > (raw ? 2 : 1) ? 'Try again' : 'Pause'); }
-function liveOff() { return page === 'home' && !paused && bad <= (raw ? 2 : 1); } // the front page has no Pause button, only Resume and Try again when they are needed
+function liveWord() { return paused ? T('Resume') : bad > (raw ? 2 : 1) ? T('Try again') : ''; } // the button beside "Updated" is there only when it is needed
 function liveBox() {
   var e = $('.note'), b = $('[data-do=live]'), s = notice();
   if (!e) return;
   if (e.textContent !== s) { e.textContent = s; say(s); }
   if (b.innerHTML !== liveWord()) b.innerHTML = liveWord();
-  b.hidden = liveOff();
+  b.hidden = !liveWord();
 }
 function liveHtml() {
-  return '<p class="live">' + (page === 'home' ? '' : '<b>' + v('tempB') + '</b> &nbsp;') + T('Updated') + ' ' + v('when') + ' <button type="button" data-do="live"' + (liveOff() ? ' hidden' : '') + '>' + liveWord() + '</button></p><p class="note">' + esc(notice()) + '</p>';
+  return '<p class="live">' + (page === 'home' ? '' : '<b>' + v('tempB') + '</b> &nbsp;') + T('Updated') + ' ' + v('when') + ' <button type="button" data-do="live"' + (liveWord() ? '' : ' hidden') + '>' + liveWord() + '</button></p><p class="note">' + esc(notice()) + '</p>';
 }
 
 /* ---------- charts ---------- */
@@ -1263,7 +1262,7 @@ document.addEventListener('click', function (ev) {
   if (a === 'eq') { eqPick(+el.getAttribute('data-i')); i = $('#eqm').getBoundingClientRect(); if (i.top < 0) window.scrollBy(0, i.top - 20); } // a row: show it on the map
   if (a === 'eqall') { b = $('#eqt').getElementsByTagName('tbody')[0].rows; for (i = 0; i < b.length; i++) b[i].style.display = ''; el.parentNode.style.display = 'none'; }
   if (a === 'top') { ev.preventDefault(); window.scrollTo(0, 0); $('h1').focus(); }
-  if (a === 'live') { paused = !paused && !(bad > (raw ? 2 : 1)); updates = 0; loadLive(); loadSlow(); alertHome(); liveBox(); if (window.Sky) scene(); }
+  if (a === 'live') { paused = false; updates = 0; loadLive(); loadSlow(); alertHome(); liveBox(); if (window.Sky) scene(); }
   if (a === 'tab') { b = $$('.tabs button'); for (i = 0; i < b.length; i++) { b[i].className = b[i].className.replace(/ ?\bon\b/, '') + (b[i] === el ? ' on' : ''); b[i].setAttribute('aria-pressed', String(b[i] === el)); } arg = el.getAttribute('data-i'); PAGES.home.data('draw'); }
   if (a === 'table') { b = document.getElementById('tb'); b.innerHTML = b.innerHTML || !extra ? '' : '<div class="card box">' + hourTable() + '</div>'; i = !!b.innerHTML; el.className = i ? 'on' : ''; el.setAttribute('aria-expanded', i); }
   if (a === 'day') toggleDay(el);
