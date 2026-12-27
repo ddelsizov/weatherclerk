@@ -37,10 +37,11 @@ function plan(s) {
   p.snow = /[sx]/.test(c) ? 0.7 : 0; if (/s/.test(c)) p.rain = 0;
   p.fog = /f/.test(c); p.bolt = /t/.test(c);
   p.deck = /K/.test(c);                                          // overcast: clouds from edge to edge, no sun or moon
-  p.cover = p.deck ? 1 : p.fog ? 0.7 : p.rain || p.snow ? 0.8 : /C/.test(c) ? 0.45 : 0;
+  p.gaps = p.deck && p.orb;                                      // the same clouds with gaps, and the sun shines through
+  p.cover = p.gaps ? 0.6 : p.deck ? 1 : p.fog ? 0.7 : p.rain || p.snow ? 0.8 : /C/.test(c) ? 0.45 : 0;
   p.night = 1 - ramp(a, -9, 1); p.dark = 1 - ramp(a, -15, -6);
   p.warm = ramp(a, -8, -1) * (1 - ramp(a, 3, 11)) * (1 - 0.8 * ramp(p.cover, 0.5, 1));
-  var g = p.cover >= 0.7 ? 0.9 : p.cover * 0.35, wet = p.rain || p.bolt ? 0.14 : 0, black = [0, 0, 0];
+  var g = p.cover >= 0.7 ? 0.9 : p.gaps ? 0.3 : p.cover * 0.35, wet = p.rain || p.bolt ? 0.14 : 0, black = [0, 0, 0];
   p.top = mix(mix(pickRow(AIR, a, 1), pickRow(GREY, a, 1), g), black, wet);
   p.mid = mix(mix(pickRow(AIR, a, 2), pickRow(GREY, a, 2), g), black, wet);
   p.low = mix(mix(pickRow(AIR, a, p.am ? 4 : 3), pickRow(GREY, a, 3), g), black, wet);
@@ -172,7 +173,7 @@ function woods(p, c, s) {
 function deckLayers(p) {
   if (!p.deck) return [];
   var g = geo, q = clamp(g.hor / 330, 0.45, 1), T = g.W + 300, white = [255, 255, 255], out = [], n, i, j, x, w, h, y, s, c, f, a, R,
-    wet = p.rain || p.bolt, light = mix(p.mid, white, (wet ? 0.15 : g.small ? 0.19 : 0.24) * (1 - 0.6 * p.night)), dim = mix(p.mid, white, (wet ? 0.06 : g.small ? 0.1 : 0.14) * (1 - 0.6 * p.night)), shade = wet ? mix(p.top, [0, 0, 0], 0.16) : mix(p.top, p.mid, 0.45),
+    wet = p.rain || p.bolt, light = mix(p.mid, white, (wet ? 0.15 : p.gaps ? 0.17 : g.small ? 0.19 : 0.24) * (1 - 0.6 * p.night)), dim = mix(p.mid, white, (wet ? 0.06 : p.gaps || g.small ? 0.1 : 0.14) * (1 - 0.6 * p.night)), shade = wet ? mix(p.top, [0, 0, 0], 0.16) : mix(p.top, p.mid, 0.45),
     art = [puff(11, light, shade), puff(29, dim, shade), puff(53, light, mix(shade, p.mid, 0.4))],
     rows = [[[0.9, 170], [0.76, 230], [0.6, 300]], [[0.44, 380], [0.22, 460], [0, 540]]]; // middle of each row (0 top, 1 horizon) and width of its clouds: far ones first
   for (n = 0; n < 2; n++) {
@@ -181,7 +182,7 @@ function deckLayers(p) {
       w = rows[n][i][1] * q; j = Math.ceil(T / (w * 0.42)); f = T / j;
       while (j--) {
         x = (j + 0.5 * R()) * f; h = w * (0.8 + 0.4 * R()); y = rows[n][i][0] * g.hor + (R() - 0.5) * 34 * q - h * 0.27; c.globalAlpha = 0.72 + 0.2 * R();
-        a = art[i % 2 === j % 2 ? 0 : 1 + Math.round(R())];
+        a = art[i % 2 === j % 2 ? 0 : 1 + Math.round(R())]; if (p.gaps && R() < 0.5) continue;
         c.drawImage(a, x, y, h, h * 0.47); if (x + h > T) c.drawImage(a, x - T, y, h, h * 0.47);
       }
     }
@@ -189,8 +190,8 @@ function deckLayers(p) {
     c.globalCompositeOperation = 'source-over'; c.clearRect(T, 0, g.W + 2, g.hor); c.drawImage(s, 0, 0, g.W + 2, s.height, T, 0, g.W + 2, s.height); // the start once more, so one picture always fills the header
     out.push({ s: s, w: T, v: n ? 1 : 0.5 });
   }
-  if (!wet && !p.snow && !p.fog && p.sun.alt > 5 && !p.sunAt.hide) { // a pale patch where the sun is, no disc; gone when the sun is low
-    j = p.sunAt.r * 3; s = sheet(2 * j, 2 * j); glow(s.getContext('2d'), j, j, j, [236, 240, 244], 0.34 * ramp(p.sun.alt, 5, 14)); out.pale = { s: s, x: p.sunAt.x - j, y: p.sunAt.y - j };
+  if (!wet && !p.snow && !p.fog && p.sun.alt > 5 && !p.sunAt.hide) { // a pale patch where the sun is, no disc; gone when the sun is low. Between clouds: its light on the cloud in front of it
+    j = p.sunAt.r * 3; s = sheet(2 * j, 2 * j); glow(s.getContext('2d'), j, j, j, p.gaps ? [255, 240, 200] : [236, 240, 244], p.gaps ? 0.75 : 0.34 * ramp(p.sun.alt, 5, 14)); out.pale = { s: s, x: p.sunAt.x - j, y: p.sunAt.y - j };
   }
   return out;
 }

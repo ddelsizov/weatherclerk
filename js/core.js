@@ -87,7 +87,7 @@ function skyWords(sent, t, hum, rate) {
   return o;
 }
 var FALLS = /rain$|^Raining|rizzle$|^Showers|^Hail|^Thunder|^Sleet|snow$|^Snowfall/;
-/* Icon codes: S sun, M moon, C small cloud, K big cloud; r rain, R heavy rain, s snow, x sleet, t thunder, f fog, w wind.
+/* Icon codes: S sun, M moon, C small cloud, K big cloud (SK: the sun between big clouds); r rain, R heavy rain, s snow, x sleet, t thunder, f fog, w wind.
    The station's picture number often says something else than its words (sun and "Overcast", rain and "Snow fall"): then the words count. */
 var WD = ['S', 'M', 'SC', 'SC', 'MC', 'SC', 'f', 'Sf', 'KR', 'SC', 'f', 'Mf', 'KR', 'K', 'Kr', 'MCr', 'Ks', 'Kt', 'K', 'SC', 'Kr', 'Kr', 'SCr', 'Kx', 'Kx', 'Ks', 'Ks', 'Ks', 'S', 'SCt', 'SCt', 'Kt', 'Kw', 'w', 'SC', 'Krw'];
 function skyCode(icon, words) {
@@ -98,9 +98,20 @@ function skyCode(icon, words) {
   else if (/Stopped|Dry/.test(w)) c = c.replace(/[Rrsx]/g, '');
   return c;
 }
+/* The measured sunlight (W/m²) as a share of what a clear sky gives with the sun at this height (Haurwitz, 1945).
+   NaN when the sun is too low: then hills, haze and the angle of the sensor count for more than the clouds. */
+function sunShare(solar, alt) { var z = Math.sin(alt * Math.PI / 180); return alt >= 5 && solar >= 0 ? solar / (1098 * z * Math.exp(-0.057 / z)) : NaN; }
+/* "Cloudy" can be a closed grey sky or clouds with the sun shining through, and the sunlight tells which: below about 35% the sky stays closed (K),
+   then the sun is seen between big clouds (SK), and from about 70% on with small ones (SC). Rain, snow, thunder and fog stay as they are.
+   before: the code shown until now. It is kept a little past the limits, so the picture does not jump to and fro. */
+function sunCode(code, share, before) {
+  if (!/^Kw?$/.test(code) || !(share >= 0)) return code;
+  var was = /^SC/.test(before) ? 2 : /^SK/.test(before) ? 1 : /^K/.test(before) ? 0 : -1;
+  return code.replace('K', share >= 0.7 + (was === 2 ? -0.04 : was === 1 ? 0.04 : 0) ? 'SC' : share >= 0.35 + (was > 0 ? -0.04 : was === 0 ? 0.04 : 0) ? 'SK' : 'K');
+}
 
 return {
-  skyWords: skyWords, skyCode: skyCode,
+  skyWords: skyWords, skyCode: skyCode, sunShare: sunShare, sunCode: sunCode,
   UNITS: UNITS, SETS: SETS,
   setup: function (c) { if (c.units) use = c.units; if (c.zone) zone = c.zone; if (c.clock) twelve = +c.clock === 12; },
   units: function () { return use; }, value: value, change: change, label: label, decimals: decimals, fixed: fixed, show: show, read: read, beaufort: beaufort,
