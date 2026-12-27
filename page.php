@@ -48,6 +48,7 @@ function terms() {
     'apsis' => 'Perigee and apogee', 'eclsun' => 'Solar eclipse', 'eclmoon' => 'Lunar eclipse');
 }
 function site_name($C, $l) { return per_lang($C['station']['title'], $l) ?: text('Weather in {place}', $l, $C); }
+function home_title($C, $l) { return per_lang($C['station']['home_title'], $l) ?: site_name($C, $l); }
 function place_name($C, $l) { $r = per_lang($C['station']['region'], $l); return per_lang($C['station']['name'], $l) . ($r === '' ? '' : ", $r"); }
 function warnings_service($C) { // null, or its name and address
   if (!in_array($C['warnings']['service'], array('meteoalarm', 'nws'), true)) return null;
@@ -59,8 +60,8 @@ function warnings_service($C) { // null, or its name and address
 function page_config($C, $has, $menu, $lang, $data) {
   $S = $C['station']; $L = $C['look']; $langs = array(); foreach ($C['langs'] as $l => $n) $langs[] = array((string)$l, $n[0], $n[1], $n[2]);
   return array('version' => version(), 'data' => data_url($C), 'api' => 'api.php', 'refresh' => max(5, (int)$C['data']['refresh']), 'updates' => max(0, (int)$C['data']['updates']),
-    'lang' => $lang, 'lang0' => default_lang($C), 'langs' => $langs,
-    'place' => $S['name'], 'area' => $S['region'], 'title' => $S['title'], 'region' => $C['warnings']['region'], 'at' => array('lat' => $S['latitude'], 'lon' => $S['longitude']), 'height' => (float)$S['height'],
+    'lang' => $lang, 'lang0' => default_lang($C), 'fromBrowser' => (bool)$C['languages']['from_browser'], 'langs' => $langs,
+    'place' => $S['name'], 'area' => $S['region'], 'title' => $S['title'], 'homeTitle' => $S['home_title'], 'region' => $C['warnings']['region'], 'at' => array('lat' => $S['latitude'], 'lon' => $S['longitude']), 'height' => (float)$S['height'],
     'model' => $S['model'], 'about' => $S['about'], 'owner' => $S['owner'], 'contact' => $S['contact'],
     'zone' => zone_list($S['time_zone']), 'clock' => (int)$C['clock'] === 12 ? 12 : 24, 'dateOrder' => $C['date_order'] === 'mdy' ? 'mdy' : 'dmy', 'units' => $C['now_units'], 'unitSwitch' => (bool)$C['units']['switch'],
     'theme' => $L['theme'], 'themes' => array_values((array)$L['themes']), 'photo' => $L['photo'], 'lights' => array_values((array)$L['photo_lights']),
@@ -74,6 +75,8 @@ function page_url($C, $lang, $p, $more = '') {
   $o = array(); if (count($C['langs']) > 1) $o[] = "lang=$lang"; if ($p) $o[] = "p=$p"; if ($more !== '') $o[] = $more;
   return $o ? '?' . implode('&amp;', $o) : '';
 }
+/* The same for search engines: when the bare address always shows the default language, it is the front page in that language */
+function search_url($C, $lang, $p, $more = '') { return !$p && !$C['languages']['from_browser'] && $lang === default_lang($C) ? '' : page_url($C, $lang, $p, $more); }
 
 /* $page '' is home; $menu from site_menu(); $data from known_data() */
 function first_view($C, $has, $menu, $page, $lang, $data) {
@@ -116,7 +119,7 @@ function first_view($C, $has, $menu, $page, $lang, $data) {
   }
   if ($page) $s .= '<div class="sky page"><div class="wrap"><div class="head"><h1 tabindex="-1">' . $own($titles[$page]) . "</h1>$live</div>";
   else {
-    $s .= '<div class="sky"><div class="wrap"><h1 class="vh" tabindex="-1">' . $e(place_name($C, $lang)) . '</h1><div class="row now"><div class="tnow">';
+    $s .= '<div class="sky"><div class="wrap"><h1 class="vh" tabindex="-1">' . $site . '</h1><div class="row now"><div class="tnow">';
     if ($r) {
       $words = array_values(array_unique(array_map($t, sky_words($r[49], $r[4], $r[5], $r[10]))));
       if (function_exists('mb_strtolower')) for ($k = 1; $k < count($words); $k++) $words[$k] = mb_strtolower(mb_substr($words[$k], 0, 1, 'UTF-8'), 'UTF-8') . mb_substr($words[$k], 1, null, 'UTF-8');

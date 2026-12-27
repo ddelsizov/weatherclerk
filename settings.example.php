@@ -16,6 +16,7 @@ return array(
   'name'      => 'Springfield',              // the place, as in "Weather in Springfield"
   'region'    => '',                         // country or region, shown after the name: "Springfield, Illinois"
   'title'     => '',                         // name of the site; empty: "Weather in <name>"
+  'home_title' => '',                        // title of the front page for browser tabs and search engines, such as 'Weather in Springfield: live and forecast'; empty: the name of the site
   'latitude'  => 39.80,                      // north is positive, south negative; two decimals are enough
   'longitude' => -89.65,                     // east is positive, west negative
   'height'    => 0,                          // metres above sea level (0: not shown)
@@ -55,6 +56,7 @@ return array(
 /* ---------- languages ---------- */
 'languages' => array(
   'default'      => 'en',                    // for visitors whose own language is not offered
+  'from_browser' => true,                    // the address without a language shows the visitor's own; false: always the default one, also to search engines
   'translations' => true,                    // false: only the default language, no flags
   'offered'      => array('en', 'bg', 'el', 'ro'), // in this order; every language is a file in the folder lang
 ),

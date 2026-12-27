@@ -1188,9 +1188,9 @@ function hl() {
 }
 function render() {
   closeTip(); view++; document.documentElement.className = ''; // a new page starts with the menu closed
-  var P = PAGES[page], home = page === 'home', title = home ? placeName() : t(mine(P.title));
+  var P = PAGES[page], home = page === 'home', title = home ? siteName() : t(mine(P.title));
   document.documentElement.lang = lang;
-  document.title = (home ? '' : title + ' - ') + siteName();
+  document.title = home ? mine(CONFIG.homeTitle) || siteName() : title + ' - ' + siteName();
   compute(); seo();
   function link(m) { return '<a href="' + url(m[1]) + '"' + (m[1] === page ? ' aria-current="page"' : '') + '>' + T(mine(m[0])) + '</a>'; }
   var s = '<a class="skip" href="#main" data-do="skip">' + T('Skip to content') + '</a><header class="bar"><div class="wrap row"><a class="brand" href="' + url('home') + '"' + (home ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 11.5L12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-5.5h4V20"/></svg>' + esc(siteName()) + '</a><button type="button" class="menu" data-do="menu" aria-expanded="false">' + T('Menu') + '</button><div class="shade" data-do="menu"></div><nav class="nav"><div class="nt"><strong>' + T('Menu') + '</strong><button type="button" class="nx" data-do="menu" aria-label="' + T('Close the menu') + '"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><ul>' + map(MENU, function (m) {
@@ -1220,11 +1220,12 @@ function go(url) { if (window.history.pushState) { window.history.pushState(null
 function seo() { // tells search engines about the language versions of this page
   var old = $$('link[data-seo]'), hd = document.getElementsByTagName('head')[0], i, m = page === 'history' ? arg : '', base = location.protocol + '//' + location.host + location.pathname.replace(/index\.php$/, '');
   function add(rel, l, url) { var e = document.createElement('link'); e.rel = rel; if (l) e.setAttribute('hreflang', l); e.href = base + url.replace(/&amp;/g, '&'); e.setAttribute('data-seo', ''); hd.appendChild(e); }
+  function address(l) { return page === 'home' && !CONFIG.fromBrowser && l === CONFIG.lang0 ? '' : url(page, m, l); } // as search_url() in page.php
   for (i = 0; i < old.length; i++) hd.removeChild(old[i]);
-  add('canonical', '', page === 'home' && (!MANY || !known(param('lang'))) ? '' : url(page, m)); // the same as in index.php
+  add('canonical', '', page === 'home' && (!MANY || !known(param('lang'))) ? '' : address(lang)); // the same as in index.php
   $('meta[name=description]').content = PAGES[page].own ? mine(PAGES[page].title) + ' - ' + siteName() : t('d_' + page);
   if (!MANY) return;
-  for (i = 0; i < LANGS.length; i++) add('alternate', LANGS[i][0], url(page, m, LANGS[i][0]));
+  for (i = 0; i < LANGS.length; i++) add('alternate', LANGS[i][0], address(LANGS[i][0]));
   add('alternate', 'x-default', page === 'home' ? '' : url(page, m, CONFIG.lang0));
 }
 
@@ -1320,7 +1321,7 @@ function browserLang() { // first visit: the first language the browser asks for
   for (i = 0; i < a.length; i++) { l = String(a[i]).slice(0, 2).toLowerCase(); if (known(l)) return l; }
   return CONFIG.lang0;
 }
-(function (l) { withLang(l, function () { setLang(l); start(); }); })(!MANY ? CONFIG.lang : known(param('lang')) ? param('lang') : known(store('lang')) ? store('lang') : browserLang());
+(function (l) { withLang(l, function () { setLang(l); start(); }); })(!MANY ? CONFIG.lang : known(param('lang')) ? param('lang') : known(store('lang')) ? store('lang') : CONFIG.fromBrowser ? browserLang() : CONFIG.lang0);
 function start() {
 theme = CONFIG.theme; (function (x) { for (var i = 0; i < THEMES.length; i++) if (THEMES[i][0] === x) theme = x; })(store('style')); // the visitor's choice, otherwise the owner's
 Core.setup({ zone: CONFIG.zone, clock: CONFIG.clock }); useUnits(); if (window.Sky) Sky.setup({ photo: CONFIG.photo, lights: CONFIG.lights, south: SOUTH });

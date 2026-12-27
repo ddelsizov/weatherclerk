@@ -2,6 +2,9 @@
 
 ## Not released yet
 
+- `'from_browser' => false` under `'languages'` makes the address without a language always show the default language, instead of the visitor's own. Search engines do not ask for a language, so without it they see English there. Languages chosen by a visitor are still remembered.
+- `'home_title'` under `'station'` gives the front page its own title for browser tabs and search engines.
+- The main heading of the front page, for screen readers and search engines, is the name of the site instead of the place and region.
 - The measured sunlight counts for the clouds in the header and the small weather icon. When the station says "cloudy" but the sun shines through, the sky shows clouds with gaps and the sun between them, or only a few clouds in strong sun. It needs a solar sensor and the sun at least 5° high; rain, snow, thunder and fog stay as reported.
 - "Mainly cloudy" from Weather-Display is understood and translated, as "Mostly cloudy" was.
 - The front page has no "Pause" button any more. "Resume" and "Try again" still appear there when the updates have stopped or the connection is lost. The other pages keep the button.

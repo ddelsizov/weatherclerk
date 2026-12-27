@@ -20,16 +20,16 @@ $has = station_has($C); $menu = site_menu($C, $has); $titles = site_titles($menu
 $langs = $C['langs']; $many = count($langs) > 1;
 $auto = $many && !isset($langs[$get('lang')]); // no language in the address: the first one the browser asks for that we have, like browserLang() in js/app.js
 $lang = isset($langs[$get('lang')]) ? $get('lang') : default_lang($C);
-if ($auto) foreach (explode(',', isset($_SERVER['HTTP_ACCEPT_LANGUAGE']) ? strtolower($_SERVER['HTTP_ACCEPT_LANGUAGE']) : '') as $l) if (isset($langs[substr(trim($l), 0, 2)])) { $lang = substr(trim($l), 0, 2); break; }
+if ($auto && $C['languages']['from_browser']) foreach (explode(',', isset($_SERVER['HTTP_ACCEPT_LANGUAGE']) ? strtolower($_SERVER['HTTP_ACCEPT_LANGUAGE']) : '') as $l) if (isset($langs[substr(trim($l), 0, 2)])) { $lang = substr(trim($l), 0, 2); break; }
 $page = isset($titles[$get('p')]) ? $get('p') : '';
 $e = function ($s) { return htmlspecialchars((string)$s); };
 $site = $e(site_name($C, $lang)); $own = isset($C['own_pages'][$page]);
 $name = $page ? $e(text(per_lang($titles[$page], $lang), $lang, $C)) : '';
-$title = ($page ? "$name - " : '') . $site;
+$title = $page ? "$name - $site" : $e(home_title($C, $lang));
 $desc = $own ? $title : $e(text($page ? "d_$page" : 'd_home', $lang, $C));
 $base = $home ?: ($secure ? 'https://' : 'http://') . $host . rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/') . '/';
 $month = $page === 'history' && preg_match('/^\d{6}$/', $get('m')) ? 'm=' . $get('m') : '';
-$self = $base . ($auto && !$page ? '' : page_url($C, $lang, $page, $month)); // the bare address is a page of its own: it picks the visitor's language
+$self = $base . ($auto && !$page ? '' : search_url($C, $lang, $page, $month)); // the bare address is a page of its own: it picks the visitor's language, or is the front page in the default one
 $data = known_data($C, $lang); $look = $C['look']; $w = lang_words($lang);
 $js = function ($x) { return json_encode($x, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE); };
 $file = function ($f) use ($e) { $p = __DIR__ . '/' . $f; return $e($f) . (is_file($p) ? '?v=' . filemtime($p) : ''); };
@@ -38,7 +38,7 @@ $sites = function ($list) { return implode(' ', array_filter((array)$list, funct
 $frames = trim((isset($titles['meteoblue']) ? 'https://www.meteoblue.com ' : '') . ($C['lightning_map'] && isset($titles['lightning']) ? 'https://map.blitzortung.org ' : '') . $sites($C['allow_frames']));
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: private, no-cache'); // the readings change every few seconds
-if ($auto) header('Vary: Accept-Language', false);
+if ($auto && $C['languages']['from_browser']) header('Vary: Accept-Language', false);
 header("Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-$nonce'; style-src 'self' 'unsafe-inline'; img-src " . trim("'self' data: " . $sites($C['allow_images'])) . "; connect-src 'self'" . (isset($titles['quake']) ? ' https://www.seismicportal.eu' : '')
   . '; frame-src ' . ($frames ?: "'none'") . "; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'");
 header('X-Frame-Options: SAMEORIGIN'); // the same as frame-ancestors, for old browsers
@@ -58,7 +58,7 @@ $dark = in_array($look['theme'], array('Black', 'Dark'), true);
 <meta name="description" content="<?= $desc ?>">
 <link rel="canonical" href="<?= $self ?>" data-seo>
 <?php if ($many) { foreach ($langs as $l => $n) { ?>
-<link rel="alternate" hreflang="<?= $l ?>" href="<?= $base . page_url($C, $l, $page, $month) ?>" data-seo>
+<link rel="alternate" hreflang="<?= $l ?>" href="<?= $base . search_url($C, $l, $page, $month) ?>" data-seo>
 <?php } ?>
 <link rel="alternate" hreflang="x-default" href="<?= $base . ($page ? page_url($C, default_lang($C), $page, $month) : '') ?>" data-seo>
 <?php } ?>
