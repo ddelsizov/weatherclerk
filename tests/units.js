@@ -8,5 +8,9 @@ R.zones.forEach(function (z) { C.setup({ zone: z[1] }); z[2].forEach(function (t
 [['8:05 PM', 1205], ['12:15_am', 15], ['7:03', 423], ['--', NaN], ['25:00', NaN]].forEach(function (t) { same('minutes ' + t[0], C.minutes(t[0]), t[1]); });
 [[50, '°F', '', 'temperature', 10], [29.92, ' in.', 'Average barometer', 'pressure', 1013.2], [1, ' in.', 'Rainfall for day', 'rain', 25.4], [10, 'mph', '', 'wind', 4.5], [10, 'mi', '', 'distance', 16.1], [10, ' kts', '', 'wind', 5.1]].forEach(function (t) { var q = C.read(t[0], t[1], t[2]); same('read ' + t[1], [q.kind, Math.round(q.x * 10) / 10], [t[3], t[4]]); });
 R.sky.forEach(function (k) { var w = C.skyWords(k[0], k[1], k[2], k[3]); same('words of ' + k[0] + ' at ' + k[1], w.join('|'), k[5]); same('picture of ' + k[0] + ' at ' + k[1], C.skyCode(k[4], w), k[6]); });
+// Sunlight under a cloudy sky: the picture's code, the share of a clear sky's light, the code before; then the code to show
+[['K', 0.2, '', 'K'], ['K', 0.42, '', 'SK'], ['K', 0.9, '', 'SC'], ['Kw', 0.5, '', 'SKw'], ['K', NaN, '', 'K'], ['Kr', 0.9, '', 'Kr'], ['Ks', 0.9, '', 'Ks'], ['Kt', 0.9, '', 'Kt'], ['f', 0.9, '', 'f'], ['SC', 0.1, '', 'SC'], ['S', 0.1, '', 'S'], ['MC', NaN, '', 'MC'],
+  ['K', 0.33, 'SK', 'SK'], ['K', 0.33, 'K', 'K'], ['K', 0.37, 'K', 'K'], ['K', 0.72, 'SK', 'SK'], ['K', 0.68, 'SC', 'SC']].forEach(function (k) { same('sunlight ' + k.slice(0, 3), C.sunCode(k[0], k[1], k[2]), k[3]); });
+[[163.2, 24.1, 0.42], [0, 24.1, 0], [1000, 70, 1.03], [40, 3, NaN], [0, -20, NaN], [NaN, 40, NaN]].forEach(function (k) { var x = C.sunShare(k[0], k[1]); same('share ' + k[0] + ' at ' + k[1], isNaN(x) ? 'none' : Math.round(x * 100) / 100, isNaN(k[2]) ? 'none' : k[2]); });
 same('no such unit', C.read(1, 'GDD'), null);
 console.log(bad ? bad + ' of ' + n + ' wrong' : 'units.js: all ' + n + ' right'); process.exit(bad ? 1 : 0);

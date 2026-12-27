@@ -244,7 +244,19 @@ function uvWord(u) {
 function tag(w) { return w ? '<span class="tag" style="background:' + w[1] + ';color:' + w[2] + '">' + T(w[0]) + '</span>' : ''; }
 function trendWord(x) { return Math.abs(x) <= 0.7 ? 'Steady' : x >= 2 ? 'Rising Rapidly' : x > 0 ? 'Rising Slowly' : x <= -2 ? 'Falling Rapidly' : 'Falling Slowly'; }
 function skyWords(r) { return Core.skyWords(r[49], n(r, 4), n(r, 5), n(r, 10)); }
-function skyCode(r) { return Core.skyCode(n(r, 48), skyWords(r)); }
+/* The picture for the sky: the station's words, and under a cloudy sky the measured sunlight too. The sunlight is evened out over about five minutes,
+   because one cloud in front of the sun does not close the sky. */
+var LIGHT = { t: NaN, share: NaN, code: '' };
+function skyCode(r) {
+  var c = Core.skyCode(n(r, 48), skyWords(r)), t = sent(r) + n(r, 31) * 1000, d = t - LIGHT.t, x;
+  if (!HAS.solar || isNaN(t)) return c;
+  if (d !== 0) { // a new reading
+    x = Core.sunShare(n(r, 127), Astro.bodies(t, HOME).sun.alt);
+    if (d > 0 && d < 9e5 && !isNaN(x) && !isNaN(LIGHT.share)) x += (LIGHT.share - x) * Math.exp(-d / 3e5);
+    LIGHT.t = t; LIGHT.share = x;
+  }
+  return (LIGHT.code = Core.sunCode(c, LIGHT.share, LIGHT.code));
+}
 function condition(r) {
   var w = skyWords(r), o = [], i, c;
   for (i = 0; i < w.length; i++) { c = t(w[i]); if (i) c = c.charAt(0).toLowerCase() + c.slice(1); if (o.indexOf(c) < 0) o.push(c); }
