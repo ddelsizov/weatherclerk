@@ -12,5 +12,6 @@ R.sky.forEach(function (k) { var w = C.skyWords(k[0], k[1], k[2], k[3]); same('w
 [['K', 0.2, '', 'K'], ['K', 0.42, '', 'SK'], ['K', 0.9, '', 'SC'], ['Kw', 0.5, '', 'SKw'], ['K', NaN, '', 'K'], ['Kr', 0.9, '', 'Kr'], ['Ks', 0.9, '', 'Ks'], ['Kt', 0.9, '', 'Kt'], ['f', 0.9, '', 'f'], ['SC', 0.1, '', 'SC'], ['S', 0.1, '', 'S'], ['MC', NaN, '', 'MC'],
   ['K', 0.33, 'SK', 'SK'], ['K', 0.33, 'K', 'K'], ['K', 0.37, 'K', 'K'], ['K', 0.72, 'SK', 'SK'], ['K', 0.68, 'SC', 'SC']].forEach(function (k) { same('sunlight ' + k.slice(0, 3), C.sunCode(k[0], k[1], k[2]), k[3]); });
 [[163.2, 24.1, 0.42], [0, 24.1, 0], [1000, 70, 1.03], [40, 3, NaN], [0, -20, NaN], [NaN, 40, NaN]].forEach(function (k) { var x = C.sunShare(k[0], k[1]); same('share ' + k[0] + ' at ' + k[1], isNaN(x) ? 'none' : Math.round(x * 100) / 100, isNaN(k[2]) ? 'none' : k[2]); });
+[[10, 42.4, true], [2, 42.4, true], [3, 42.4, false], [9, 42.4, false], [6, 42.4, false], [6, -34, true], [4, -34, true], [8, -34, true], [9, -34, false], [0, -34, false], [0, 5, false], [6, -5, false]].forEach(function (k) { same('winter in month ' + (k[0] + 1) + ' at ' + k[1], C.winter(Date.UTC(2026, k[0], 15), k[1]), k[2]); });
 same('no such unit', C.read(1, 'GDD'), null);
 console.log(bad ? bad + ' of ' + n + ' wrong' : 'units.js: all ' + n + ' right'); process.exit(bad ? 1 : 0);

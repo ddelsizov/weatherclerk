@@ -340,6 +340,17 @@ main p a,main td a{text-decoration:underline;text-underline-offset:2px}main p .m
 .t-blue .albox h2,.dark .albox h2{color:inherit} /* the heading takes the text colour of its warning level */
 .t-blue .lo{color:#175a9c}.t-blue .foot{background-color:#28588c;color:#e6eef7}
 
+/* A bright winter overcast (Sky in js/sky.js sets data-sky): dark text on the sky. The menus are tinted glass and keep their white text. */
+[data-sky=pale] .sky,[data-sky=pale] .brand,[data-sky=pale] .langs a,[data-sky=pale] .menu,[data-sky=pale] .sky .hl th,[data-sky=pale] .sky .hl td,[data-sky=pale] .now .live,[data-sky=pale] .sky .live button{color:#14283d;text-shadow:none}
+[data-sky=pale] .brand svg{stroke:#14283d}[data-sky=pale] .langs a:hover{border-color:rgba(20,40,61,.45)}[data-sky=pale] .langs a.on,[data-sky=pale] .sky .live button{border-color:#14283d}[data-sky=pale] .langs svg{box-shadow:0 0 0 1px rgba(20,40,61,.3)}
+[data-sky=pale] .menu{background:rgba(20,40,61,.12)}[data-sky=pale] .menu:before{background:#14283d;box-shadow:0 5px 0 #14283d,0 -5px 0 #14283d}
+[data-sky=pale] .now>.hl{background:rgba(160,178,197,.55)}[data-sky=pale] .ex{border-color:rgba(20,40,61,.22)}
+[data-sky=pale] .sky .th text,[data-sky=pale] .sky .th rect[fill="#fff"]{fill:#14283d}
+[data-sky=pale] .sky .ic-c{fill:#4d6378}[data-sky=pale] .sky .ic-w{stroke:#4d6378}[data-sky=pale] .sky .up{border-bottom-color:#b3361b}[data-sky=pale] .sky .dn{border-top-color:#1b62a8}
+[data-sky=pale] .sky .chg{color:#075221;background:none}
+[data-sky=pale] .deg0{color:#4334a0}[data-sky=pale] .deg1{color:#3045a8}[data-sky=pale] .deg2{color:#194f9f}[data-sky=pale] .deg3{color:#0a528a}[data-sky=pale] .deg4{color:#08546b}[data-sky=pale] .deg5{color:#08594e}[data-sky=pale] .deg6{color:#195a2d}[data-sky=pale] .deg7{color:#445415}[data-sky=pale] .deg8{color:#5d4c0b}[data-sky=pale] .deg9{color:#6e4408}[data-sky=pale] .deg10{color:#7b3a09}[data-sky=pale] .deg11{color:#862d15}
+@media (min-width:981px){[data-sky=pale] .nav>ul>li>a,[data-sky=pale] .nav>ul>li>button{color:#14283d;text-shadow:none}[data-sky=pale] .nav>ul>li>a:hover,[data-sky=pale] .nav>ul>li>button:hover{background:rgba(20,40,61,.1)}[data-sky=pale] .nav>ul>li>button:after{border-top-color:#14283d}[data-sky=pale] .nav>ul>.on>a,[data-sky=pale] .nav>ul>.on>button{box-shadow:inset 0 -3px 0 #14283d}}
+
 .nav>ul{white-space:nowrap}.nav ul ul{white-space:normal}
 /* The header stays one row, whatever the language: first the free sky gives way, then the weather text wraps. */
 @media (min-width:761px){.now{-ms-flex-wrap:nowrap;flex-wrap:nowrap}.now>.tnow{-ms-flex:0 1 auto;flex:0 1 auto;min-width:0}.now>.orb{-ms-flex:1 1000 60px;flex:1 1000 60px;min-width:36px;margin-right:22px}.now>.hl{-ms-flex:none;flex:none}}

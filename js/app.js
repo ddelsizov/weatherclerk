@@ -279,7 +279,7 @@ function scene() {
   if (isNaN(at) || Math.abs(now - at) > 72e5) at = now; // old data: at least the time of day is right
   if (m) { d = Core.local(now); at = Core.utc(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), +m[1], +m[2]); }
   var code = m && m[3] || (r ? skyCode(r) : 'S');
-  Sky.set({ time: at, at: HOME, code: code, rate: !(m && m[3]) && /[Rrxt]/.test(code) ? n(r, 10) * 60 : 0, wind: ms(n(r, 1)) || 0, from: n(r, 3), white: n(extra, 697) > 0, paused: paused });
+  Sky.set({ time: at, at: HOME, code: code, rate: !(m && m[3]) && /[Rrxt]/.test(code) ? n(r, 10) * 60 : 0, wind: ms(n(r, 1)) || 0, from: n(r, 3), white: n(extra, 697) > 0, winter: Core.winter(at, HOME.lat), paused: paused });
 }
 function sent(r) { return Core.utc(+r[141], +r[36], +r[35], +r[29], +r[30]); } // when the station wrote these readings, UTC ms
 /* Rising and setting of the sun and moon today, worked out once a day: s and m have rise and set (UTC ms, NaN if it does not happen), day0 is local midnight, next the sunrise of tomorrow */
