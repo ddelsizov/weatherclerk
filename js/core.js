@@ -98,6 +98,8 @@ function skyCode(icon, words) {
   else if (/Stopped|Dry/.test(w)) c = c.replace(/[Rrsx]/g, '');
   return c;
 }
+/* The cold half of the year, when a dry overcast is a bright, even sheet: November to March, south of the equator May to September. Never in the tropics. */
+function winter(time, lat) { var m = new Date(time).getUTCMonth(); return lat > 23.5 ? m > 9 || m < 3 : lat < -23.5 && m > 3 && m < 9; }
 /* The measured sunlight (W/m²) as a share of what a clear sky gives with the sun at this height (Haurwitz, 1945).
    NaN when the sun is too low: then hills, haze and the angle of the sensor count for more than the clouds. */
 function sunShare(solar, alt) { var z = Math.sin(alt * Math.PI / 180); return alt >= 5 && solar >= 0 ? solar / (1098 * z * Math.exp(-0.057 / z)) : NaN; }
@@ -111,7 +113,7 @@ function sunCode(code, share, before) {
 }
 
 return {
-  skyWords: skyWords, skyCode: skyCode, sunShare: sunShare, sunCode: sunCode,
+  winter: winter, skyWords: skyWords, skyCode: skyCode, sunShare: sunShare, sunCode: sunCode,
   UNITS: UNITS, SETS: SETS,
   setup: function (c) { if (c.units) use = c.units; if (c.zone) zone = c.zone; if (c.clock) twelve = +c.clock === 12; },
   units: function () { return use; }, value: value, change: change, label: label, decimals: decimals, fixed: fixed, show: show, read: read, beaufort: beaufort,

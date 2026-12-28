@@ -2,6 +2,7 @@
 
 ## Not released yet
 
+- A dry overcast on a winter day is a bright, even sheet of cloud with dark text on it, not dark heavy clouds: November to March, south of the equator May to September, while the sun is more than 5° high. Rain, snow, thunder, fog, dusk and the other months look as before.
 - The measured sunlight counts for the clouds in the header and the small weather icon. When the station says "cloudy" but the sun shines through, the sky shows clouds with gaps and the sun between them, or only a few clouds in strong sun. It needs a solar sensor and the sun at least 5° high; rain, snow, thunder and fog stay as reported.
 - "Mainly cloudy" from Weather-Display is understood and translated, as "Mostly cloudy" was.
 - The pages have no "Pause" button any more. "Resume" and "Try again" still appear when the updates have stopped or the connection is lost.

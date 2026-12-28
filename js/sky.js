@@ -45,6 +45,8 @@ function plan(s) {
   p.top = mix(mix(pickRow(AIR, a, 1), pickRow(GREY, a, 1), g), black, wet);
   p.mid = mix(mix(pickRow(AIR, a, 2), pickRow(GREY, a, 2), g), black, wet);
   p.low = mix(mix(pickRow(AIR, a, p.am ? 4 : 3), pickRow(GREY, a, 3), g), black, wet);
+  p.pale = !!s.winter && p.deck && !p.gaps && !p.rain && !p.snow && !p.fog && !p.bolt && a > 5; // dry overcast on a winter day: bright, and dark text on it
+  if (p.pale) { p.top = [196, 207, 218]; p.mid = [217, 225, 232]; p.low = [240, 243, 245]; }
   p.wind = clamp(s.wind || 0, 0, 25); p.way = (s.from > 180) === south ? 1 : -1; // we look towards the midday sun: a west wind comes from the right, south of the equator from the left
   p.wet = p.rain > 0 && p.snow > 0; p.white = s.white || (p.snow > 0 && !p.wet); // sleet: big wet flakes between the drops, which melt on the ground
   return p;
@@ -144,7 +146,7 @@ function townLayer(p) {
   }
   c.globalCompositeOperation = 'source-atop';
   if (p.white) { f = c.createLinearGradient(0, g.town * 0.2, 0, g.town * 0.55); f.addColorStop(0, 'rgba(232,240,248,.15)'); f.addColorStop(1, 'rgba(232,240,248,.72)'); c.fillStyle = f; c.fillRect(0, 0, g.W, g.town); }
-  if (p.cover > 0.6) { c.fillStyle = 'rgba(74,86,98,.3)'; c.fillRect(0, 0, g.W, g.town); }
+  if (p.cover > 0.6) { c.fillStyle = p.pale ? 'rgba(168,180,192,.26)' : 'rgba(74,86,98,.3)'; c.fillRect(0, 0, g.W, g.town); }
   if (p.warm > 0) { c.fillStyle = 'rgba(255,140,70,' + (0.22 * p.warm).toFixed(2) + ')'; c.fillRect(0, 0, g.W, g.town); }
   c.fillStyle = 'rgba(7,13,26,' + (0.8 * p.night).toFixed(2) + ')'; c.fillRect(0, 0, g.W, g.town);
   if (p.fog) { c.fillStyle = css(p.low, 0.55); c.fillRect(0, 0, g.W, g.town); }
@@ -172,6 +174,7 @@ function woods(p, c, s) {
    The lightest tone stays dark enough for white text (4.5:1). */
 function deckLayers(p) {
   if (!p.deck) return [];
+  if (p.pale) return paleLayers(p);
   var g = geo, q = clamp(g.hor / 330, 0.45, 1), T = g.W + 300, white = [255, 255, 255], out = [], n, i, j, x, w, h, y, s, c, f, a, R,
     wet = p.rain || p.bolt, light = mix(p.mid, white, (wet ? 0.15 : p.gaps ? 0.17 : g.small ? 0.19 : 0.24) * (1 - 0.6 * p.night)), dim = mix(p.mid, white, (wet ? 0.06 : p.gaps || g.small ? 0.1 : 0.14) * (1 - 0.6 * p.night)), shade = wet ? mix(p.top, [0, 0, 0], 0.16) : mix(p.top, p.mid, 0.45),
     art = [puff(11, light, shade), puff(29, dim, shade), puff(53, light, mix(shade, p.mid, 0.4))],
@@ -195,6 +198,34 @@ function deckLayers(p) {
   }
   return out;
 }
+/* A dry winter overcast: an even, bright sheet of cloud from layered noise, in two layers. Nothing in it is darker than DIM, so that dark text stays readable (4.5:1). */
+var DIM = [188, 200, 212], LIT = [245, 247, 249];
+function veil(T, seed, thin) { // thin: the upper layer, with holes. Repeats after T, so it can drift for ever
+  var w = Math.max(8, Math.round(T / 4)), h = Math.max(2, Math.round(geo.hor / 4)), s = sheet(w, h), c = s.getContext('2d'), im = c.createImageData(w, h), d = im.data, R = rnd(seed), G = [], x, y, i, f, v, m, k,
+    wide = Math.max(3, Math.round(T / 1000 * (thin ? 10 : 6)));
+  for (i = 0; i < 1024; i++) G.push(R());
+  function at(x, y, per, o) { x %= per; return G[(x * 57 + y * 131 + o * 311 + x * y * 7) % 1024]; }
+  function noise(x, y, per, o) {
+    var a = Math.floor(x), b = Math.floor(y), f = x - a, g = y - b; f *= f * (3 - 2 * f); g *= g * (3 - 2 * g);
+    return (at(a, b, per, o) * (1 - f) + at(a + 1, b, per, o) * f) * (1 - g) + (at(a, b + 1, per, o) * (1 - f) + at(a + 1, b + 1, per, o) * f) * g;
+  }
+  function cloud(x, y) { var sum = 0, part = 0.5, per = wide, o; for (o = 0; o < 5; o++) { sum += part * noise(x * per / w + 3 * o, y, per, o); part /= 2; per *= 2; y *= 2; } return sum / 0.97; }
+  for (y = 0; y < h; y++) for (f = y / h, v = (thin ? 7.5 : 5) * (0.55 * f + 0.6 * f * f * f) * geo.hor / 330 + 1, x = 0; x < w; x++) { // finer towards the horizon
+    m = cloud(x, v); k = ramp(m + 0.9 * (cloud(x, v + 0.16) - m), 0.26, 0.74); k *= k * (3 - 2 * k); i = (y * w + x) * 4; // lit from above
+    d[i] = DIM[0] + (LIT[0] - DIM[0]) * k; d[i + 1] = DIM[1] + (LIT[1] - DIM[1]) * k; d[i + 2] = DIM[2] + (LIT[2] - DIM[2]) * k;
+    d[i + 3] = 255 * (thin ? 0.55 * ramp(m, 0.42, 0.68) : 0.92) * (1 - 0.95 * ramp(f, 0.6, 1));
+  }
+  c.putImageData(im, 0, 0); return s;
+}
+function paleLayers(p) {
+  var g = geo, T = g.W + 300, out = [], n, s, c, r;
+  for (n = 0; n < 2; n++) {
+    s = sheet(T + g.W + 2, g.hor); c = s.getContext('2d'); c.drawImage(veil(T, n ? 83 : 17, n), 0, 0, T, s.height);
+    c.drawImage(s, 0, 0, g.W + 2, s.height, T, 0, g.W + 2, s.height); out.push({ s: s, w: T, v: n ? 1 : 0.5 });
+  }
+  if (!p.sunAt.hide) { r = p.sunAt.r * 4.5; s = sheet(2 * r, 2 * r); glow(s.getContext('2d'), r, r, r, [255, 252, 244], 0.9 * ramp(p.sun.alt, 5, 14)); out.pale = { s: s, x: p.sunAt.x - r, y: p.sunAt.y - r }; }
+  return out;
+}
 /* Clouds: some drift faintly behind the text, the bright ones stay in the free window beside it */
 function cloudList(p) {
   if (!p.cover || (p.deck && !p.bolt)) return [];
@@ -213,13 +244,15 @@ function cloudList(p) {
   return o;
 }
 
+function dark(on) { var e = document.documentElement; if (on) e.setAttribute('data-sky', 'pale'); else e.removeAttribute('data-sky'); } // dark text in the header, see style.css
+
 /* ---------- one frame ---------- */
 function draw(t) {
   if (!box || !st || !cx) return;
   if (!layers.back) {
     geo = geo || size(); cv.style.display = geo.town > 0 && geo.W > 0 ? '' : 'none';
-    if (cv.style.display) { geo = null; return; } // the stylesheet did not load: a plain page without the picture
-    layers.p = plan(st); layers.back = backLayer(layers.p); layers.town = townLayer(layers.p); layers.deck = deckLayers(layers.p); layers.clouds = cloudList(layers.p); layers.drops = null;
+    if (cv.style.display) { dark(false); geo = null; return; } // the stylesheet did not load: a plain page without the picture
+    layers.p = plan(st); dark(layers.p.pale); layers.back = backLayer(layers.p); layers.town = townLayer(layers.p); layers.deck = deckLayers(layers.p); layers.clouds = cloudList(layers.p); layers.drops = null;
   }
   var g = geo, p = layers.p, i, o, x, y, w, h, s = t / 1000, c = cx, R;
   c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(layers.back, 0, 0); c.setTransform(g.R, 0, 0, g.R, 0, 0);
@@ -291,7 +324,7 @@ return {
     var c = document.createElement('canvas'); box = el; cx = c.getContext && c.getContext('2d'); if (!cx) return;
     cv = c; c.className = 'air'; c.setAttribute('aria-hidden', 'true'); el.insertBefore(c, el.firstChild); geo = null; layers = {}; if (st) { draw(last && t0 ? last - t0 : 0); start(); }
   },
-  set: function (s) { // time (UTC ms), at {lat, lon}, code, rate mm/h, wind m/s, from (degrees), white (snow on the ground), paused
+  set: function (s) { // time (UTC ms), at {lat, lon}, code, rate mm/h, wind m/s, from (degrees), white (snow on the ground), winter (a dry overcast is bright), paused
     var k = [Math.round(s.time / 12e4), s.code, Math.round(s.rate) || s.rate > 0, Math.round(s.wind), s.from > 180, s.white].join(), same = st && k === st.key; s.key = k; st = s;
     if (!cx) return; if (!geo || shape(measure()) !== shape(geo)) { geo = null; same = false; } // a longer text moved things
     if (!same) { layers = {}; draw(last && t0 ? last - t0 : 0); } start();
